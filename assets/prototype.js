@@ -131,7 +131,7 @@
       title: "待报价列表",
       summary: "先看时效与预出价，再用低成本筛选缩小范围。列表卡片同时承担摘要、倒计时和详情入口。",
       points: [
-        "高级筛选只保留品牌、AI 成色和价格段，翻看订单时随时调整。",
+        "高级筛选只保留品牌、AI 成色和价格段，数量角标随组合条件更新。",
         "订单卡片显示机型、配置、成色、预出价和紧迫性。",
         "点击整张订单卡片进入报价详情。"
       ],
@@ -176,6 +176,9 @@
     filterBrandValue: $("#filterBrandValue"),
     filterGradeValue: $("#filterGradeValue"),
     filterPriceValue: $("#filterPriceValue"),
+    filterBrandCount: $("#filterBrandCount"),
+    filterGradeCount: $("#filterGradeCount"),
+    filterPriceCount: $("#filterPriceCount"),
     advancedFilters: $(".advanced-filters"),
     filterPopover: $("#filterPopover"),
     backdrop: $("#sheetBackdrop"),
@@ -234,23 +237,34 @@
     return orders.find((order) => order.id === state.currentOrderId) || orders[0];
   }
 
-  function getVisibleOrders() {
-    const listedBrands = ["苹果", "华为", "小米", "三星", "OPPO", "vivo", "荣耀"];
-    const listedGrades = ["靓机", "小花", "大花", "外爆", "内爆"];
-    const visible = orders.filter((order) => {
-      const statusMatch = order.status === state.status;
-      const brandMatch = state.brand === "all"
-        || (state.brand === "other" ? !listedBrands.includes(order.brand) : order.brand === state.brand);
-      const gradeMatch = state.grade === "all"
-        || (state.grade === "other" ? !listedGrades.includes(order.grade) : order.grade === state.grade);
-      const [priceMin, priceMax] = state.priceRange === "all"
-        ? [0, Number.POSITIVE_INFINITY]
-        : state.priceRange.split("-").map(Number);
-      const priceMatch = order.expected >= priceMin && order.expected <= priceMax;
-      return statusMatch && brandMatch && gradeMatch && priceMatch;
-    });
+  const listedBrands = ["苹果", "华为", "小米", "三星", "OPPO", "vivo", "荣耀"];
+  const listedGrades = ["靓机", "小花", "大花", "外爆", "内爆"];
 
-    return visible.sort((a, b) => a.countdown - b.countdown);
+  function matchesFacet(order, filterName, value) {
+    if (value === "all") return true;
+    if (filterName === "brand") {
+      return value === "other" ? !listedBrands.includes(order.brand) : order.brand === value;
+    }
+    if (filterName === "grade") {
+      return value === "other" ? !listedGrades.includes(order.grade) : order.grade === value;
+    }
+    const [priceMin, priceMax] = value.split("-").map(Number);
+    return order.expected >= priceMin && order.expected <= priceMax;
+  }
+
+  function matchesFilters(order, { facetName = null, facetValue = null } = {}) {
+    return order.status === state.status
+      && matchesFacet(order, "brand", facetName === "brand" ? facetValue : state.brand)
+      && matchesFacet(order, "grade", facetName === "grade" ? facetValue : state.grade)
+      && matchesFacet(order, "price", facetName === "price" ? facetValue : state.priceRange);
+  }
+
+  function getVisibleOrders() {
+    return orders.filter((order) => matchesFilters(order)).sort((a, b) => a.countdown - b.countdown);
+  }
+
+  function getFacetCount(filterName, value) {
+    return orders.filter((order) => matchesFilters(order, { facetName: filterName, facetValue: value })).length;
   }
 
   function cardTemplate(order) {
@@ -343,9 +357,14 @@
     elements.filterBrandValue.textContent = filterValueLabel(filterGroups.brand, state.brand);
     elements.filterGradeValue.textContent = filterValueLabel(filterGroups.grade, state.grade);
     elements.filterPriceValue.textContent = filterValueLabel(filterGroups.price, state.priceRange);
+    elements.filterBrandCount.textContent = String(getFacetCount("brand", state.brand));
+    elements.filterGradeCount.textContent = String(getFacetCount("grade", state.grade));
+    elements.filterPriceCount.textContent = String(getFacetCount("price", state.priceRange));
     $$("[data-open-filter]", elements.advancedFilters).forEach((field) => {
       const group = filterGroups[field.dataset.openFilter];
+      const count = $(`#filter${field.dataset.openFilter[0].toUpperCase()}${field.dataset.openFilter.slice(1)}Count`, elements.advancedFilters)?.textContent;
       field.classList.toggle("has-value", state[group.stateKey] !== "all");
+      field.setAttribute("aria-label", `${group.title}，当前 ${filterValueLabel(group, state[group.stateKey])}，${count} 单`);
     });
   }
 
@@ -354,7 +373,7 @@
     const currentValue = state[group.stateKey];
     elements.filterPopover.innerHTML = `
       <div class="filter-popover-head">
-        <strong>选择${group.title}</strong>
+        <strong>选择${group.title}<span>${getFacetCount(filterName, currentValue)} 单</span></strong>
         <button type="button" data-close-filter-popover aria-label="收起筛选选项">
           收起 <svg aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
@@ -362,7 +381,8 @@
       <div class="filter-popover-options">
         ${group.options.map(([value, label]) => {
           const isActive = currentValue === value;
-          return `<button class="${isActive ? "is-active" : ""}" type="button" data-filter-option="${filterName}" data-value="${value}" aria-pressed="${isActive}">${label}</button>`;
+          const count = getFacetCount(filterName, value);
+          return `<button class="${isActive ? "is-active" : ""}" type="button" data-filter-option="${filterName}" data-value="${value}" aria-pressed="${isActive}" aria-label="${label}，${count} 单"><span class="filter-option-label">${label}</span><em class="filter-option-count">${count}</em></button>`;
         }).join("")}
       </div>
     `;

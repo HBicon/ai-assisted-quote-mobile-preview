@@ -155,15 +155,15 @@
                   <section class="filter-sticky advanced-filters" aria-label="订单高级筛选">
                     <div class="advanced-filter-grid">
                       <button class="filter-field" id="filterBrandTrigger" type="button" data-open-filter="brand" aria-label="筛选品牌" aria-expanded="false" aria-controls="filterPopover">
-                        <span>品牌</span><b id="filterBrandValue">全部</b>
+                        <span>品牌<em class="filter-field-count" id="filterBrandCount">3</em></span><b id="filterBrandValue">全部</b>
                         <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                       </button>
                       <button class="filter-field" id="filterGradeTrigger" type="button" data-open-filter="grade" aria-label="筛选 AI 成色" aria-expanded="false" aria-controls="filterPopover">
-                        <span>AI成色</span><b id="filterGradeValue">全部</b>
+                        <span>AI成色<em class="filter-field-count" id="filterGradeCount">3</em></span><b id="filterGradeValue">全部</b>
                         <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                       </button>
                       <button class="filter-field" id="filterPriceTrigger" type="button" data-open-filter="price" aria-label="筛选价格段" aria-expanded="false" aria-controls="filterPopover">
-                        <span>价格段筛选</span><b id="filterPriceValue">全部</b>
+                        <span>价格段筛选<em class="filter-field-count" id="filterPriceCount">3</em></span><b id="filterPriceValue">全部</b>
                         <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                       </button>
                     </div>
@@ -259,8 +259,8 @@
                     </div>
 
                     <div class="condition-selector" aria-label="AI 判断成色">
-                      <button type="button">小花</button>
                       <button class="is-active" type="button" id="selectedGrade">靓机</button>
+                      <button type="button">小花</button>
                       <button type="button">大花</button>
                       <button type="button">外爆</button>
                       <button type="button">内爆</button>
