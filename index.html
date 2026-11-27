@@ -89,11 +89,11 @@
         </button>
         <button class="scene-button" type="button" data-scene="detail">
           <span class="scene-index">02</span>
-          <span><b>订单详情</b><small>核验报告与参考价</small></span>
+          <span><b>订单详情</b><small>核验报告与订单信息</small></span>
         </button>
         <button class="scene-button" type="button" data-scene="quote">
           <span class="scene-index">03</span>
-          <span><b>提交报价</b><small>填写金额并确认</small></span>
+          <span><b>提交报价</b><small>价格对比并确认</small></span>
         </button>
       </nav>
 
@@ -106,7 +106,7 @@
       </ol>
       <div class="scope-note">
         <span>本轮范围</span>
-        <p>待报价筛选、详情核验、竞价参考、报价提交与成功反馈。</p>
+        <p>待报价筛选、详情核验、买卖价格对比、报价提交与成功反馈。</p>
       </div>
     </aside>
 
@@ -326,19 +326,6 @@
                     </div>
                   </section>
 
-                  <section class="reference-card" aria-labelledby="reference-heading">
-                    <div class="section-heading">
-                      <div><small>竞价参考</small><h2 id="reference-heading">当前市场报价</h2></div>
-                      <span>刚刚更新</span>
-                    </div>
-                    <div class="reference-grid">
-                      <span><small>同成色最低</small><b id="detailRefLow">¥96</b></span>
-                      <span><small>同成色中位</small><b id="detailRefMedian">¥100</b></span>
-                      <span><small>闪回预估价</small><b class="accent" id="detailRefExpected">¥100</b></span>
-                    </div>
-                    <p class="reference-hint"><svg><use href="#i-ai"></use></svg>参考价只辅助判断，请结合同成色中位、库存策略和利润边界确认报价。</p>
-                  </section>
-
                   <section class="reminder-card">
                     <strong>报价前请确认</strong>
                     <p>照片、机型、内存和成色已脱敏展示。实际报价提交后，将按当前检项锁定价格依据。</p>
@@ -413,8 +400,8 @@
                     <b id="quoteCountdown">01:50</b>
                   </div>
                   <div class="sheet-scroll quote-scroll">
-                    <section class="price-reference-panel">
-                      <div class="panel-heading"><strong>同成色报价参考</strong><span>已脱敏聚合</span></div>
+                    <section class="price-reference-panel buyer-price-panel" aria-labelledby="buyerPriceHeading">
+                      <div class="panel-heading"><strong id="buyerPriceHeading">买家价格</strong><span>已脱敏聚合</span></div>
                       <div class="grading-price-grid">
                         <span><b>¥100</b><small>靓机</small></span>
                         <span><b>¥92</b><small>小花</small></span>
@@ -423,6 +410,16 @@
                         <span><b>¥60</b><small>内爆</small></span>
                         <span><b>¥50</b><small>其他</small></span>
                       </div>
+                    </section>
+
+                    <section class="reference-card flash-price-panel" aria-labelledby="flashPriceHeading">
+                      <div class="panel-heading"><strong id="flashPriceHeading">闪回有品价格</strong><span>刚刚更新</span></div>
+                      <div class="reference-grid">
+                        <span><small>同成色最低</small><b id="flashPriceLow">¥96</b></span>
+                        <span><small>同成色中位</small><b id="flashPriceMedian">¥100</b></span>
+                        <span><small>闪回预估价</small><b class="accent" id="flashPriceExpected">¥100</b></span>
+                      </div>
+                      <p class="reference-hint"><svg><use href="#i-ai"></use></svg>参考价只辅助判断，请结合买家价格、库存策略和利润边界确认报价。</p>
                     </section>
 
                     <label class="price-input-panel">
@@ -481,7 +478,7 @@
           </div>
           <div class="concept-boundary">
             <span>概念边界</span>
-            <p>订单、IMEI、手机照片和报价均为脱敏演示内容，不连接真实接口，不作为研发执行依据。</p>
+        <p>订单、IMEI、手机照片、买家价格和闪回有品价格均为脱敏演示内容，不连接真实接口，不作为研发执行依据。</p>
           </div>
         </aside>
       </section>

@@ -2029,6 +2029,23 @@ svg {
   padding: 13px;
 }
 
+.flash-price-panel {
+  margin-top: 10px;
+  padding: 12px;
+}
+
+.flash-price-panel .panel-heading {
+  margin-bottom: 9px;
+}
+
+.flash-price-panel .reference-grid {
+  margin-top: 0;
+}
+
+.flash-price-panel .reference-grid b {
+  font-size: 12px;
+}
+
 .reference-grid {
   display: grid;
   gap: 6px;

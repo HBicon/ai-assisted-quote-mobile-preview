@@ -131,20 +131,20 @@
     detail: {
       index: "02",
       title: "报价详情",
-      summary: "把桌面端分散的照片、订单信息、AI 报告和右侧报价区重排为纵向证据链，先核验再出价。",
+      summary: "把桌面端分散的照片、订单信息和 AI 报告重排为纵向核验路径，价格判断集中到提交报价时完成。",
       points: [
         "照片缩略图用于快速切换核验范围。",
         "AI 成色、命中减扣和补充问题项分层展示。",
-        "参考价只提供判断依据，底部入口始终可触达。"
+        "详情页聚焦订单核验，底部报价入口始终可触达。"
       ],
       interaction: "可切换照片和成色；补充问题项支持单选修正，底部按钮打开报价面板。"
     },
     quote: {
       index: "03",
       title: "提交报价",
-      summary: "报价面板把同成色参考、金额输入和微调操作集中在拇指可达区域，减少输入成本。",
+      summary: "报价面板先展示买家价格，再衔接闪回有品价格、金额输入和微调操作，让价格比较集中发生在提交前。",
       points: [
-        "同成色价格网格帮助快速建立价格锚点。",
+        "买家价格与闪回有品价格上下对照，避免详情页重复展示。",
         "数字键盘与 ±10 / ±50 快捷调整并存。",
         "提交前明确参考价不是成交承诺。"
       ],
@@ -180,9 +180,9 @@
     detailOrderId: $("#detailOrderId"),
     detailImei: $("#detailImei"),
     detailExpectedPrice: $("#detailExpectedPrice"),
-    detailRefLow: $("#detailRefLow"),
-    detailRefMedian: $("#detailRefMedian"),
-    detailRefExpected: $("#detailRefExpected"),
+    flashPriceLow: $("#flashPriceLow"),
+    flashPriceMedian: $("#flashPriceMedian"),
+    flashPriceExpected: $("#flashPriceExpected"),
     bottomExpectedPrice: $("#bottomExpectedPrice"),
     detailGrade: $("#detailGrade"),
     selectedGrade: $("#selectedGrade"),
@@ -388,9 +388,9 @@
     elements.detailImei.textContent = order.imei;
     elements.detailExpectedPrice.textContent = formatMoney(order.expected);
     elements.bottomExpectedPrice.textContent = formatMoney(order.expected);
-    elements.detailRefLow.textContent = formatMoney(Math.round(order.expected * 0.96));
-    elements.detailRefMedian.textContent = formatMoney(order.expected);
-    elements.detailRefExpected.textContent = formatMoney(order.expected);
+    elements.flashPriceLow.textContent = formatMoney(Math.round(order.expected * 0.96));
+    elements.flashPriceMedian.textContent = formatMoney(order.expected);
+    elements.flashPriceExpected.textContent = formatMoney(order.expected);
     $$(".grading-price-grid b").forEach((price, index) => {
       price.textContent = formatMoney(Math.round(order.expected * detailGradePrices[index]));
     });
