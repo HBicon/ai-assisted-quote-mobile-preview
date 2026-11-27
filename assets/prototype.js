@@ -752,8 +752,6 @@
       if (!elements.advancedFilters.contains(event.target)) closeFilterPopover();
     });
 
-    $(".notification-button").addEventListener("click", () => showToast("暂无新消息，订单结果会在这里通知你"));
-
     $$(".photo-thumbs button").forEach((button) => {
       button.addEventListener("click", () => {
         state.galleryIndex = Number(button.dataset.photoIndex);
