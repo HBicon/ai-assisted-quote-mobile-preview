@@ -110,11 +110,7 @@
     grade: "all",
     priceRange: "all",
     currentOrderId: orders[0].id,
-    sheetDraft: {
-      brand: "all",
-      grade: "all",
-      priceRange: "all"
-    },
+    openFilter: null,
     galleryIndex: 0,
     quotePrice: 100,
     issueSelections: {},
@@ -139,7 +135,7 @@
         "订单卡片显示机型、配置、成色、预出价和紧迫性。",
         "点击整张订单卡片进入报价详情。"
       ],
-      interaction: "点击品牌、AI 成色或价格段打开选项面板，三项条件可组合筛选。"
+      interaction: "点击品牌、AI 成色或价格段直接展开选项，选择后立即筛选，三项条件可组合使用。"
     },
     detail: {
       index: "02",
@@ -180,8 +176,9 @@
     filterBrandValue: $("#filterBrandValue"),
     filterGradeValue: $("#filterGradeValue"),
     filterPriceValue: $("#filterPriceValue"),
+    advancedFilters: $(".advanced-filters"),
+    filterPopover: $("#filterPopover"),
     backdrop: $("#sheetBackdrop"),
-    filterSheet: $("#filterSheet"),
     quoteSheet: $("#quoteSheet"),
     quoteSheetContent: $("#quoteSheetContent"),
     quoteSuccess: $("#quoteSuccess"),
@@ -294,25 +291,105 @@
     });
   }
 
-  function syncSheetOptions() {
-    $$("#filterSheet [data-sheet-filter]").forEach((button) => {
-      const key = button.dataset.sheetFilter;
-      const isActive = state.sheetDraft[key] === button.dataset.value;
-      button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
+  const filterGroups = {
+    brand: {
+      stateKey: "brand",
+      title: "品牌",
+      options: [
+        ["all", "全部"],
+        ["苹果", "苹果"],
+        ["华为", "华为"],
+        ["小米", "小米"],
+        ["三星", "三星"],
+        ["OPPO", "OPPO"],
+        ["vivo", "VIVO"],
+        ["荣耀", "荣耀"],
+        ["other", "其他"]
+      ]
+    },
+    grade: {
+      stateKey: "grade",
+      title: "AI成色",
+      options: [
+        ["all", "全部"],
+        ["靓机", "靓机"],
+        ["小花", "小花"],
+        ["大花", "大花"],
+        ["外爆", "外爆"],
+        ["内爆", "内爆"],
+        ["other", "其他"]
+      ]
+    },
+    price: {
+      stateKey: "priceRange",
+      title: "价格段筛选",
+      options: [
+        ["all", "全部"],
+        ["500-999", "500–999"],
+        ["1000-1999", "1000–1999"],
+        ["2000-2999", "2000–2999"],
+        ["3000-9999", "3000–9999"]
+      ]
+    }
+  };
+
+  function filterValueLabel(group, value) {
+    return group.options.find(([optionValue]) => optionValue === value)?.[1] || "全部";
   }
 
   function updateFilterFields() {
-    elements.filterBrandValue.textContent = state.brand === "all"
-      ? "全部"
-      : state.brand === "other" ? "其他" : state.brand === "vivo" ? "VIVO" : state.brand;
-    elements.filterGradeValue.textContent = state.grade === "all"
-      ? "全部"
-      : state.grade === "other" ? "其他" : state.grade;
-    elements.filterPriceValue.textContent = state.priceRange === "all"
-      ? "全部"
-      : state.priceRange.replace("-", "–");
+    elements.filterBrandValue.textContent = filterValueLabel(filterGroups.brand, state.brand);
+    elements.filterGradeValue.textContent = filterValueLabel(filterGroups.grade, state.grade);
+    elements.filterPriceValue.textContent = filterValueLabel(filterGroups.price, state.priceRange);
+    $$("[data-open-filter]", elements.advancedFilters).forEach((field) => {
+      const group = filterGroups[field.dataset.openFilter];
+      field.classList.toggle("has-value", state[group.stateKey] !== "all");
+    });
+  }
+
+  function renderFilterPopover(filterName) {
+    const group = filterGroups[filterName];
+    const currentValue = state[group.stateKey];
+    elements.filterPopover.innerHTML = `
+      <div class="filter-popover-head">
+        <strong>选择${group.title}</strong>
+        <button type="button" data-close-filter-popover aria-label="收起筛选选项">
+          收起 <svg aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="filter-popover-options">
+        ${group.options.map(([value, label]) => {
+          const isActive = currentValue === value;
+          return `<button class="${isActive ? "is-active" : ""}" type="button" data-filter-option="${filterName}" data-value="${value}" aria-pressed="${isActive}">${label}</button>`;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function closeFilterPopover() {
+    state.openFilter = null;
+    if (elements.filterPopover) {
+      elements.filterPopover.hidden = true;
+      elements.filterPopover.innerHTML = "";
+    }
+    $$(".filter-field", elements.advancedFilters).forEach((field) => {
+      field.classList.remove("is-open");
+      field.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function openFilterPopover(filterName) {
+    if (state.openFilter === filterName) {
+      closeFilterPopover();
+      return;
+    }
+    closeFilterPopover();
+    state.openFilter = filterName;
+    const trigger = $(`[data-open-filter="${filterName}"]`, elements.advancedFilters);
+    trigger.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+    renderFilterPopover(filterName);
+    elements.filterPopover.hidden = false;
   }
 
   function renderOrders({ announce = false } = {}) {
@@ -484,30 +561,9 @@
   }
 
   function closeSheets({ preserveBackdrop = false } = {}) {
-    elements.filterSheet.hidden = true;
     elements.quoteSheet.hidden = true;
-    $$(".filter-field").forEach((field) => field.classList.remove("is-open"));
-    $$("#filterSheet [id^='filterSection-']").forEach((section) => section.classList.remove("is-focus"));
+    closeFilterPopover();
     if (!preserveBackdrop) elements.backdrop.hidden = true;
-  }
-
-  function openFilterSheet(target = "brand") {
-    state.sheetDraft = {
-      brand: state.brand,
-      grade: state.grade,
-      priceRange: state.priceRange
-    };
-    syncSheetOptions();
-    openSheet(elements.filterSheet);
-    const targetField = $(`[data-open-filter="${target}"]`);
-    if (targetField) targetField.classList.add("is-open");
-    const targetSection = $(`#filterSection-${target}`);
-    if (targetSection) {
-      targetSection.classList.add("is-focus");
-      window.requestAnimationFrame(() => {
-        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
   }
 
   function openQuoteSheet() {
@@ -584,7 +640,7 @@
 
   function bindEvents() {
     $$("[data-open-filter]").forEach((button) => {
-      button.addEventListener("click", () => openFilterSheet(button.dataset.openFilter));
+      button.addEventListener("click", () => openFilterPopover(button.dataset.openFilter));
     });
     $("#backToList").addEventListener("click", () => showList());
     $("#skipOrder").addEventListener("click", skipCurrentOrder);
@@ -605,38 +661,32 @@
       });
     });
 
-    $$("#filterSheet [data-sheet-filter]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const key = button.dataset.sheetFilter;
-        state.sheetDraft[key] = button.dataset.value;
-        syncSheetOptions();
-      });
-    });
-
-    $("#applyFilters").addEventListener("click", () => {
-      state.brand = state.sheetDraft.brand;
-      state.grade = state.sheetDraft.grade;
-      state.priceRange = state.sheetDraft.priceRange;
-      closeSheets();
+    elements.filterPopover.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close-filter-popover]")) {
+        closeFilterPopover();
+        return;
+      }
+      const option = event.target.closest("[data-filter-option]");
+      if (!option) return;
+      const filterName = option.dataset.filterOption;
+      const group = filterGroups[filterName];
+      state[group.stateKey] = option.dataset.value;
+      closeFilterPopover();
       renderOrders({ announce: true });
-      elements.listScroll.scrollTo({ top: 170, behavior: "smooth" });
       updateSceneNotes("list");
-    });
-
-    $("#resetSheetFilters").addEventListener("click", () => {
-      state.sheetDraft = {
-        brand: "all",
-        grade: "all",
-        priceRange: "all"
-      };
-      syncSheetOptions();
     });
 
     $("#clearFilters").addEventListener("click", () => {
       state.brand = "all";
       state.grade = "all";
       state.priceRange = "all";
+      closeFilterPopover();
       renderOrders({ announce: true });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!state.openFilter) return;
+      if (!elements.advancedFilters.contains(event.target)) closeFilterPopover();
     });
 
     $$("[data-demo-nav]").forEach((button) => {
@@ -723,7 +773,11 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        if (!elements.filterSheet.hidden || !elements.quoteSheet.hidden) {
+        if (state.openFilter) {
+          closeFilterPopover();
+          return;
+        }
+        if (!elements.quoteSheet.hidden) {
           closeSheets();
           if (elements.detailPage.classList.contains("is-active")) updateSceneNotes("detail");
         }

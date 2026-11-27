@@ -154,16 +154,20 @@
                 <div class="list-scroll" id="listScroll">
                   <section class="filter-sticky advanced-filters" aria-label="订单高级筛选">
                     <div class="advanced-filter-grid">
-                      <button class="filter-field" type="button" data-open-filter="brand" aria-label="筛选品牌">
+                      <button class="filter-field" id="filterBrandTrigger" type="button" data-open-filter="brand" aria-label="筛选品牌" aria-expanded="false" aria-controls="filterPopover">
                         <span>品牌</span><b id="filterBrandValue">全部</b>
+                        <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                       </button>
-                      <button class="filter-field" type="button" data-open-filter="grade" aria-label="筛选 AI 成色">
+                      <button class="filter-field" id="filterGradeTrigger" type="button" data-open-filter="grade" aria-label="筛选 AI 成色" aria-expanded="false" aria-controls="filterPopover">
                         <span>AI成色</span><b id="filterGradeValue">全部</b>
+                        <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                       </button>
-                      <button class="filter-field" type="button" data-open-filter="price" aria-label="筛选价格段">
+                      <button class="filter-field" id="filterPriceTrigger" type="button" data-open-filter="price" aria-label="筛选价格段" aria-expanded="false" aria-controls="filterPopover">
                         <span>价格段筛选</span><b id="filterPriceValue">全部</b>
+                        <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
                       </button>
                     </div>
+                    <div class="filter-popover" id="filterPopover" role="region" aria-live="polite" hidden></div>
                   </section>
 
                   <div class="order-list-heading">
@@ -306,56 +310,6 @@
               </section>
 
               <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-
-              <section class="bottom-sheet filter-sheet" id="filterSheet" role="dialog" aria-modal="true" aria-labelledby="filterSheetTitle" hidden>
-                <div class="sheet-handle"></div>
-                <div class="sheet-header">
-                  <div><small>筛选订单</small><h2 id="filterSheetTitle">高级筛选</h2></div>
-                  <button class="sheet-close" type="button" data-close-sheet="filterSheet" aria-label="关闭筛选"><svg><use href="#i-close"></use></svg></button>
-                </div>
-                <div class="sheet-scroll">
-                  <fieldset id="filterSection-brand">
-                    <legend>品牌</legend>
-                    <div class="filter-choice-list">
-                      <button class="is-active" type="button" data-sheet-filter="brand" data-value="all" aria-pressed="true">全部</button>
-                      <button type="button" data-sheet-filter="brand" data-value="苹果" aria-pressed="false">苹果</button>
-                      <button type="button" data-sheet-filter="brand" data-value="华为" aria-pressed="false">华为</button>
-                      <button type="button" data-sheet-filter="brand" data-value="小米" aria-pressed="false">小米</button>
-                      <button type="button" data-sheet-filter="brand" data-value="三星" aria-pressed="false">三星</button>
-                      <button type="button" data-sheet-filter="brand" data-value="OPPO" aria-pressed="false">OPPO</button>
-                      <button type="button" data-sheet-filter="brand" data-value="vivo" aria-pressed="false">VIVO</button>
-                      <button type="button" data-sheet-filter="brand" data-value="荣耀" aria-pressed="false">荣耀</button>
-                      <button type="button" data-sheet-filter="brand" data-value="other" aria-pressed="false">其他</button>
-                    </div>
-                  </fieldset>
-                  <fieldset id="filterSection-grade">
-                    <legend>AI成色</legend>
-                    <div class="filter-choice-list">
-                      <button class="is-active" type="button" data-sheet-filter="grade" data-value="all" aria-pressed="true">全部</button>
-                      <button type="button" data-sheet-filter="grade" data-value="靓机" aria-pressed="false">靓机</button>
-                      <button type="button" data-sheet-filter="grade" data-value="小花" aria-pressed="false">小花</button>
-                      <button type="button" data-sheet-filter="grade" data-value="大花" aria-pressed="false">大花</button>
-                      <button type="button" data-sheet-filter="grade" data-value="外爆" aria-pressed="false">外爆</button>
-                      <button type="button" data-sheet-filter="grade" data-value="内爆" aria-pressed="false">内爆</button>
-                      <button type="button" data-sheet-filter="grade" data-value="other" aria-pressed="false">其他</button>
-                    </div>
-                  </fieldset>
-                  <fieldset id="filterSection-price">
-                    <legend>价格段筛选</legend>
-                    <div class="filter-choice-list">
-                      <button class="is-active" type="button" data-sheet-filter="priceRange" data-value="all" aria-pressed="true">全部</button>
-                      <button type="button" data-sheet-filter="priceRange" data-value="500-999" aria-pressed="false">500–999</button>
-                      <button type="button" data-sheet-filter="priceRange" data-value="1000-1999" aria-pressed="false">1000–1999</button>
-                      <button type="button" data-sheet-filter="priceRange" data-value="2000-2999" aria-pressed="false">2000–2999</button>
-                      <button type="button" data-sheet-filter="priceRange" data-value="3000-9999" aria-pressed="false">3000–9999</button>
-                    </div>
-                  </fieldset>
-                </div>
-                <div class="sheet-actions">
-                  <button class="secondary-action" id="resetSheetFilters" type="button">重置</button>
-                  <button class="primary-action" id="applyFilters" type="button">查看订单</button>
-                </div>
-              </section>
 
               <section class="bottom-sheet quote-sheet" id="quoteSheet" role="dialog" aria-modal="true" aria-labelledby="quoteSheetTitle" hidden>
                 <div class="sheet-handle"></div>
