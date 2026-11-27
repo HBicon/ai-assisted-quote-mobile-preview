@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" role="img" aria-labelledby="title desc">
+  <title id="title">手机正面示意</title>
+  <desc id="desc">一部深色直板手机放在浅色桌面上的脱敏产品示意图</desc>
+  <rect width="320" height="420" rx="28" fill="#eef2f5"/>
+  <path d="M0 337c52-33 91-19 139-7 58 15 99-17 181 9v81H0z" fill="#dce5e9"/>
+  <path d="M251 91c47 20 64 83 30 127-19 24-55 34-82 20 47-43 85-94 52-147z" fill="#d7e4e2"/>
+  <g transform="rotate(7 167 218)">
+    <rect x="90" y="55" width="154" height="312" rx="31" fill="#101518"/>
+    <rect x="96" y="61" width="142" height="300" rx="26" fill="#cfc7d8"/>
+    <rect x="107" y="75" width="120" height="272" rx="19" fill="#f8f7fb"/>
+    <rect x="142" y="64" width="50" height="16" rx="8" fill="#101518"/>
+    <circle cx="214" cy="113" r="7" fill="#1b2226"/>
+    <circle cx="214" cy="143" r="7" fill="#1b2226"/>
+    <rect x="120" y="98" width="65" height="7" rx="3.5" fill="#82788b"/>
+    <rect x="120" y="117" width="88" height="42" rx="10" fill="#ece8f0"/>
+    <rect x="129" y="126" width="31" height="6" rx="3" fill="#a49cab"/>
+    <rect x="129" y="140" width="55" height="7" rx="3.5" fill="#6d6278"/>
+    <g fill="#ded9e1">
+      <rect x="120" y="180" width="91" height="8" rx="4"/>
+      <rect x="120" y="200" width="70" height="8" rx="4"/>
+      <rect x="120" y="220" width="84" height="8" rx="4"/>
+      <rect x="120" y="251" width="91" height="34" rx="10"/>
+    </g>
+    <rect x="120" y="298" width="91" height="31" rx="10" fill="#292d35"/>
+  </g>
+  <path d="M230 266c31 20 51 54 41 95" fill="none" stroke="#c7d4d8" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="60" cy="90" r="28" fill="#f7faf9"/>
+  <circle cx="62" cy="88" r="7" fill="#e7bf6e"/>
+</svg>
