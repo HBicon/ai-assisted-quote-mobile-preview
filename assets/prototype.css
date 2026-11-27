@@ -1574,8 +1574,7 @@ svg {
 .photo-card,
 .order-info-card,
 .analysis-card,
-.reference-card,
-.reminder-card {
+.reference-card {
   overflow: hidden;
   border: 1px solid #e1e7eb;
   border-radius: 16px;
@@ -1719,12 +1718,6 @@ svg {
   padding: 13px;
 }
 
-.source-tag {
-  border: 1px solid #dbe6f4;
-  background: #f3f7fc !important;
-  color: #587598 !important;
-}
-
 .product-summary {
   display: grid;
   align-items: center;
@@ -1824,6 +1817,7 @@ svg {
 
 .order-meta-grid span {
   display: grid;
+  min-width: 0;
   gap: 3px;
 }
 
@@ -1833,7 +1827,10 @@ svg {
 }
 
 .order-meta-grid b {
+  overflow: hidden;
   font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .order-meta-grid .price-emphasis {
@@ -2010,6 +2007,13 @@ svg {
   font-weight: 700;
 }
 
+.issue-selection-summary {
+  margin: 7px 0 0;
+  color: #667781;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
 .analysis-footnote {
   margin-top: 12px;
   padding: 9px;
@@ -2100,25 +2104,6 @@ svg {
   margin-top: 1px;
 }
 
-.reminder-card {
-  margin-top: 10px;
-  padding: 12px 13px;
-  border-color: #efe2cc;
-  background: #fffaf1;
-}
-
-.reminder-card strong {
-  color: #8f641f;
-  font-size: 9px;
-}
-
-.reminder-card p {
-  margin: 5px 0 0;
-  color: #806b4b;
-  font-size: 8px;
-  line-height: 1.55;
-}
-
 .detail-bottom-space {
   height: 18px;
 }
@@ -2132,24 +2117,8 @@ svg {
   border-top: 1px solid #dde5e9;
   background: rgba(255, 255, 255, 0.97);
   box-shadow: 0 -8px 24px rgba(31, 47, 59, 0.06);
-  grid-template-columns: minmax(0, 1fr) 175px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
   backdrop-filter: blur(14px);
-}
-
-.quote-action-bar > div {
-  display: grid;
-  gap: 1px;
-}
-
-.quote-action-bar small {
-  color: #85919a;
-  font-size: 8px;
-}
-
-.quote-action-bar strong {
-  color: #dd4c43;
-  font-size: 18px;
-  line-height: 1.1;
 }
 
 .quote-action-bar button {
@@ -2165,6 +2134,17 @@ svg {
   color: white;
   font-size: 11px;
   font-weight: 700;
+}
+
+.quote-action-bar .secondary-action {
+  border: 1px solid #d7e0e5;
+  background: #f8fafb;
+  box-shadow: none;
+  color: #5f6e78;
+}
+
+.quote-action-bar .primary-action {
+  background: var(--primary);
 }
 
 .quote-action-bar button svg {

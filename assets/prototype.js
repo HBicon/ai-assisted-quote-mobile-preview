@@ -14,7 +14,7 @@
       source: "门店提交",
       category: "手机",
       image: "assets/phone-front.svg",
-      imei: "3102 **** 4821",
+      imei: "490000000000001",
       scarcity: "竞价稀缺"
     },
     {
@@ -31,7 +31,7 @@
       source: "买家提交",
       category: "手机",
       image: "assets/phone-stack.svg",
-      imei: "3567 **** 0914",
+      imei: "490000000000002",
       scarcity: "同类 6 人报价"
     },
     {
@@ -48,7 +48,7 @@
       source: "门店提交",
       category: "手机",
       image: "assets/phone-angle.svg",
-      imei: "8614 **** 3382",
+      imei: "490000000000003",
       scarcity: "新订单"
     },
     {
@@ -65,7 +65,7 @@
       source: "门店提交",
       category: "手机",
       image: "assets/phone-front.svg",
-      imei: "8620 **** 7105",
+      imei: "490000000000004",
       scarcity: "报价中"
     },
     {
@@ -82,7 +82,7 @@
       source: "买家提交",
       category: "手机",
       image: "assets/phone-angle.svg",
-      imei: "4983 **** 2210",
+      imei: "490000000000005",
       scarcity: "已报价"
     },
     {
@@ -99,7 +99,7 @@
       source: "门店提交",
       category: "手机",
       image: "assets/phone-stack.svg",
-      imei: "1107 **** 5668",
+      imei: "490000000000006",
       scarcity: "待处理"
     }
   ];
@@ -122,6 +122,8 @@
     },
     galleryIndex: 0,
     quotePrice: 100,
+    issueSelections: {},
+    skippedOrderIds: [],
     activeScene: "list"
   };
 
@@ -153,7 +155,7 @@
         "AI 成色、命中减扣和补充问题项分层展示。",
         "详情页聚焦订单核验，底部报价入口始终可触达。"
       ],
-      interaction: "可切换照片和成色；补充问题项支持单选修正，底部按钮打开报价面板。"
+      interaction: "可切换照片和成色；补充问题项支持多选修正，底部可跳过本单或立即报价。"
     },
     quote: {
       index: "03",
@@ -205,10 +207,11 @@
     flashPriceLow: $("#flashPriceLow"),
     flashPriceMedian: $("#flashPriceMedian"),
     flashPriceExpected: $("#flashPriceExpected"),
-    bottomExpectedPrice: $("#bottomExpectedPrice"),
+    detailRegionGrade: $("#detailRegionGrade"),
     detailGrade: $("#detailGrade"),
     selectedGrade: $("#selectedGrade"),
     detailTags: $("#detailTags"),
+    issueSelectionSummary: $("#issueSelectionSummary"),
     detailCountdown: $("#detailCountdown"),
     quoteCountdown: $("#quoteCountdown"),
     quoteModel: $("#quoteModel"),
@@ -397,7 +400,6 @@
     elements.detailOrderId.textContent = `订单 ${order.id}`;
     elements.detailImei.textContent = order.imei;
     elements.detailExpectedPrice.textContent = formatMoney(order.expected);
-    elements.bottomExpectedPrice.textContent = formatMoney(order.expected);
     elements.flashPriceLow.textContent = formatMoney(Math.round(order.expected * 0.96));
     elements.flashPriceMedian.textContent = formatMoney(order.expected);
     elements.flashPriceExpected.textContent = formatMoney(order.expected);
@@ -413,12 +415,87 @@
     elements.quoteOrderLabel.textContent = `订单 ${order.id}`;
     elements.pricingExpected.textContent = formatMoney(order.expected);
     elements.successPrice.textContent = formatMoney(order.expected);
-    elements.detailTags.innerHTML = [order.storage, order.region, order.grade, "国行"].map((tag) => `<span>${tag}</span>`).join("");
+    elements.detailRegionGrade.textContent = `${order.region} · ${order.grade}`;
+    elements.detailTags.innerHTML = [order.storage, "国行"].map((tag) => `<span>${tag}</span>`).join("");
+    updateIssueSelection();
     elements.galleryImage.src = gallerySources[state.galleryIndex];
     $$(".photo-thumbs button").forEach((button, index) => {
       button.classList.toggle("is-active", index === state.galleryIndex);
     });
     setSelected($$(".condition-selector button"), (button) => button.textContent.trim() === order.grade);
+  }
+
+  function updateIssueSelection() {
+    const order = getCurrentOrder();
+    const selected = state.issueSelections[order.id] || [];
+    const buttons = $$("#issueGrid button");
+    buttons.forEach((button) => {
+      const isActive = selected.includes(Number(button.dataset.deduction));
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    const selectedIssues = buttons
+      .filter((button) => selected.includes(Number(button.dataset.deduction)))
+      .map((button) => ({
+        label: button.textContent.trim(),
+        deduction: Number(button.dataset.deduction)
+      }));
+    if (!selectedIssues.length) {
+      elements.issueSelectionSummary.textContent = "尚未选择补充问题";
+      return;
+    }
+    if (selectedIssues.some((issue) => issue.deduction === 0)) {
+      elements.issueSelectionSummary.textContent = "已标记为无补充问题";
+      return;
+    }
+    const total = selectedIssues.reduce((sum, issue) => sum + issue.deduction, 0);
+    elements.issueSelectionSummary.textContent = `已选 ${selectedIssues.length} 项 · 演示扣减合计 ${formatMoney(total)}`;
+  }
+
+  function toggleIssue(button) {
+    const order = getCurrentOrder();
+    const deduction = Number(button.dataset.deduction);
+    const selected = new Set(state.issueSelections[order.id] || []);
+
+    if (deduction === 0) {
+      if (selected.has(0)) selected.clear();
+      else {
+        selected.clear();
+        selected.add(0);
+      }
+    } else {
+      selected.delete(0);
+      if (selected.has(deduction)) selected.delete(deduction);
+      else selected.add(deduction);
+    }
+
+    state.issueSelections[order.id] = Array.from(selected);
+    updateIssueSelection();
+    const selections = state.issueSelections[order.id];
+    if (!selections.length) {
+      showToast("已取消补充问题项");
+    } else if (selections.length === 1 && selections[0] === 0) {
+      showToast("已标记为无补充问题");
+    } else {
+      const total = selections.reduce((sum, value) => sum + value, 0);
+      showToast(`已选 ${selections.length} 项，演示扣减合计 ${formatMoney(total)}`);
+    }
+  }
+
+  function skipCurrentOrder() {
+    const current = getCurrentOrder();
+    if (!state.skippedOrderIds.includes(current.id)) state.skippedOrderIds.push(current.id);
+    const nextOrder = getVisibleOrders().find((order) => (
+      order.id !== current.id && !state.skippedOrderIds.includes(order.id)
+    ));
+    if (nextOrder) {
+      openDetail(nextOrder.id);
+      showToast("已跳过本单，进入下一单");
+      return;
+    }
+    showList();
+    showToast("已跳过本单，当前没有其他待报价订单");
   }
 
   function openSheet(sheet) {
@@ -533,6 +610,7 @@
       button.addEventListener("click", () => openFilterSheet(button.dataset.openFilter));
     });
     $("#backToList").addEventListener("click", () => showList());
+    $("#skipOrder").addEventListener("click", skipCurrentOrder);
     $("#openQuote").addEventListener("click", openQuoteSheet);
     $("#submitQuote").addEventListener("click", submitQuote);
     $("#finishSuccess").addEventListener("click", finishSuccess);
@@ -638,21 +716,14 @@
     });
 
     $$("#issueGrid button").forEach((button) => {
-      button.addEventListener("click", () => {
-        setSelected($$("#issueGrid button"), (item) => item === button);
-        if (button.dataset.deduction === "0") {
-          showToast("已取消补充问题项");
-        } else {
-          showToast(`已补充问题项：${button.textContent.trim()}（演示扣减 ${button.dataset.deduction} 元）`);
-        }
-      });
+      button.addEventListener("click", () => toggleIssue(button));
     });
 
     $$("[data-copy-imei]").forEach((button) => {
       button.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(elements.detailImei.textContent);
-          showToast("脱敏 IMEI 已复制");
+          showToast("IMEI 已复制");
         } catch {
           showToast("当前浏览器未允许复制，请长按文本复制");
         }

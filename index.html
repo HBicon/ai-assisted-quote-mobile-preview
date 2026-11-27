@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f5f7fa">
   <meta name="description" content="闪回 AI 辅助报价移动端概念原型，覆盖待报价列表、订单详情、AI 报告与报价提交。">
   <title>AI 辅助报价｜移动端概念原型</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/prototype.css">
 </head>
 <body>
@@ -266,22 +267,21 @@
 
                   <section class="order-info-card" aria-labelledby="order-info-heading">
                     <div class="section-heading">
-                      <div><small>订单信息</small><h2 id="order-info-heading">核验机型与版本</h2></div>
-                      <span class="source-tag">门店提交</span>
+                      <div><h2 id="order-info-heading">订单信息</h2></div>
                     </div>
                     <div class="product-summary">
                       <img src="assets/phone-front.svg" alt="">
                       <div>
                         <p class="product-name-row"><strong id="detailModel">iPhone 17e</strong><span>AI 已匹配 SKU</span></p>
-                        <p class="imei-line">IMEI <b id="detailImei">3102 **** 4821</b><button type="button" data-copy-imei aria-label="复制脱敏 IMEI"><svg><use href="#i-copy"></use></svg></button></p>
+                        <p class="imei-line">IMEI <b id="detailImei">490000000000001</b><button type="button" data-copy-imei aria-label="复制 IMEI"><svg><use href="#i-copy"></use></svg></button></p>
                         <div class="tag-row" id="detailTags">
-                          <span>256GB</span><span>海南</span><span>靓机</span><span>国行</span>
+                          <span>256GB</span><span>国行</span>
                         </div>
                       </div>
                     </div>
                     <div class="order-meta-grid">
                       <span><small>订单编号</small><b>CB-2603-0185</b></span>
-                      <span><small>提交时间</small><b>今天 10:22</b></span>
+                      <span><small>地区 / 成色</small><b id="detailRegionGrade">海南 · 靓机</b></span>
                       <span><small>预出价</small><b class="price-emphasis" id="detailExpectedPrice">¥100</b></span>
                     </div>
                   </section>
@@ -315,38 +315,32 @@
                     </div>
 
                     <div class="analysis-block">
-                      <div class="analysis-title"><strong>补充问题项</strong><span>点击修正，可选</span></div>
+                      <div class="analysis-title"><strong>补充问题项</strong><span>点击修正，可多选</span></div>
                       <div class="issue-grid" id="issueGrid">
-                        <button type="button" data-deduction="0">无</button>
-                        <button type="button" data-deduction="30">边框磕碰</button>
-                        <button type="button" data-deduction="50">电池异常</button>
-                        <button type="button" data-deduction="80">屏幕老化</button>
-                        <button type="button" data-deduction="120">后摄破损</button>
-                        <button type="button" data-deduction="150">进水受潮</button>
-                        <button type="button" data-deduction="180">后盖破裂</button>
-                        <button type="button" data-deduction="220">屏幕破损</button>
+                        <button type="button" data-deduction="0" aria-pressed="false">无</button>
+                        <button type="button" data-deduction="30" aria-pressed="false">边框磕碰</button>
+                        <button type="button" data-deduction="50" aria-pressed="false">电池异常</button>
+                        <button type="button" data-deduction="80" aria-pressed="false">屏幕老化</button>
+                        <button type="button" data-deduction="120" aria-pressed="false">后摄破损</button>
+                        <button type="button" data-deduction="150" aria-pressed="false">进水受潮</button>
+                        <button type="button" data-deduction="180" aria-pressed="false">后盖破裂</button>
+                        <button type="button" data-deduction="220" aria-pressed="false">屏幕破损</button>
                       </div>
+                      <p class="issue-selection-summary" id="issueSelectionSummary" aria-live="polite">尚未选择补充问题</p>
                     </div>
 
                     <div class="analysis-footnote">
-                      <span>店长备注</span>
+                      <span>店员备注</span>
                       <p>顾客称手机一直贴膜使用，电池近期提示维修。系统已按电池减扣项计算。</p>
                     </div>
                   </section>
 
-                  <section class="reminder-card">
-                    <strong>报价前请确认</strong>
-                    <p>照片、机型、内存和成色已脱敏展示。实际报价提交后，将按当前检项锁定价格依据。</p>
-                  </section>
                   <div class="detail-bottom-space"></div>
                 </div>
 
                 <div class="quote-action-bar">
-                  <div>
-                    <small>参考预出价</small>
-                    <strong id="bottomExpectedPrice">¥100</strong>
-                  </div>
-                  <button type="button" id="openQuote">填写报价 <svg><use href="#i-arrow-right"></use></svg></button>
+                  <button class="secondary-action" type="button" id="skipOrder">跳过本单</button>
+                  <button class="primary-action" type="button" id="openQuote">立即报价 <svg><use href="#i-arrow-right"></use></svg></button>
                 </div>
               </section>
 
