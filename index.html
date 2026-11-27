@@ -146,17 +146,17 @@
                 </header>
 
                 <div class="list-scroll" id="listScroll">
-                  <nav class="status-tabs" aria-label="报价状态筛选">
-                    <button class="is-active" type="button" data-status-tab="pending" role="tab" aria-selected="true">
+                  <nav class="status-tabs" role="tablist" aria-label="报价状态筛选" aria-orientation="horizontal">
+                    <button class="is-active" id="statusTabPending" type="button" data-status-tab="pending" role="tab" aria-controls="orderList" aria-selected="true">
                       <span>待报价</span><em id="statusPendingCount">3</em>
                     </button>
-                    <button type="button" data-status-tab="quoting" role="tab" aria-selected="false">
+                    <button id="statusTabQuoting" type="button" data-status-tab="quoting" role="tab" aria-controls="orderList" aria-selected="false">
                       <span>报价中</span><em id="statusQuotingCount">1</em>
                     </button>
-                    <button type="button" data-status-tab="quoted" role="tab" aria-selected="false">
+                    <button id="statusTabQuoted" type="button" data-status-tab="quoted" role="tab" aria-controls="orderList" aria-selected="false">
                       <span>已报价</span><em id="statusQuotedCount">1</em>
                     </button>
-                    <button type="button" data-status-tab="unquoted" role="tab" aria-selected="false">
+                    <button id="statusTabUnquoted" type="button" data-status-tab="unquoted" role="tab" aria-controls="orderList" aria-selected="false">
                       <span>未报价</span><em id="statusUnquotedCount">1</em>
                     </button>
                   </nav>
