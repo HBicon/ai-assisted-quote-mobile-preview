@@ -153,7 +153,7 @@
       title: "提交报价",
       summary: "报价面板先展示买家价格，再衔接闪回有品价格、金额输入和微调操作，让价格比较集中发生在提交前。",
       points: [
-        "买家价格只展示当前成色与对应金额。",
+        "买家价格并列展示五档成色价格，并高亮当前成色。",
         "闪回有品价格并列展示靓机、小花、外爆和内爆。",
         "数字键盘与 ±10 / ±50 快捷调整并存。"
       ],
@@ -192,8 +192,11 @@
     detailOrderId: $("#detailOrderId"),
     detailImei: $("#detailImei"),
     detailExpectedPrice: $("#detailExpectedPrice"),
-    buyerGrade: $("#buyerGrade"),
-    buyerPrice: $("#buyerPrice"),
+    buyerPriceExcellent: $("#buyerPriceExcellent"),
+    buyerPriceSmall: $("#buyerPriceSmall"),
+    buyerPriceLarge: $("#buyerPriceLarge"),
+    buyerPriceExterior: $("#buyerPriceExterior"),
+    buyerPriceInterior: $("#buyerPriceInterior"),
     flashPriceExcellent: $("#flashPriceExcellent"),
     flashPriceSmall: $("#flashPriceSmall"),
     flashPriceExterior: $("#flashPriceExterior"),
@@ -478,8 +481,11 @@
     elements.detailOrderId.textContent = order.id;
     elements.detailImei.textContent = order.imei;
     elements.detailExpectedPrice.textContent = formatMoney(order.expected);
-    elements.buyerGrade.textContent = order.grade;
-    elements.buyerPrice.textContent = formatMoney(order.expected);
+    elements.buyerPriceExcellent.textContent = formatMoney(Math.round(order.expected * detailGradePrices[0]));
+    elements.buyerPriceSmall.textContent = formatMoney(Math.round(order.expected * detailGradePrices[1]));
+    elements.buyerPriceLarge.textContent = formatMoney(Math.round(order.expected * detailGradePrices[2]));
+    elements.buyerPriceExterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[3]));
+    elements.buyerPriceInterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[4]));
     elements.flashPriceExcellent.textContent = formatMoney(Math.round(order.expected * detailGradePrices[0]));
     elements.flashPriceSmall.textContent = formatMoney(Math.round(order.expected * detailGradePrices[1]));
     elements.flashPriceExterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[3]));
@@ -494,6 +500,9 @@
     elements.successPrice.textContent = formatMoney(order.expected);
     elements.detailRegionGrade.textContent = `${order.region} · ${order.grade}`;
     elements.detailTags.innerHTML = [order.storage, "国行"].map((tag) => `<span>${tag}</span>`).join("");
+    $$(".buyer-grade-grid [data-buyer-grade]").forEach((item) => {
+      item.classList.toggle("is-active", item.dataset.buyerGrade === order.grade);
+    });
     updateIssueSelection();
     elements.galleryImage.src = gallerySources[state.galleryIndex];
     $$(".photo-thumbs button").forEach((button, index) => {

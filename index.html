@@ -324,9 +324,12 @@
                   <div class="sheet-scroll quote-scroll">
                     <section class="price-reference-panel buyer-price-panel" aria-labelledby="buyerPriceHeading">
                       <div class="panel-heading"><strong id="buyerPriceHeading">买家价格</strong></div>
-                      <div class="buyer-current-price">
-                        <span><small>当前成色</small><b id="buyerGrade">靓机</b></span>
-                        <strong id="buyerPrice">¥100</strong>
+                      <div class="buyer-grade-grid" aria-label="买家五档成色价格">
+                        <span class="is-active" data-buyer-grade="靓机"><b id="buyerPriceExcellent">¥100</b><small>靓机</small></span>
+                        <span data-buyer-grade="小花"><b id="buyerPriceSmall">¥92</b><small>小花</small></span>
+                        <span data-buyer-grade="大花"><b id="buyerPriceLarge">¥82</b><small>大花</small></span>
+                        <span data-buyer-grade="外爆"><b id="buyerPriceExterior">¥70</b><small>外爆</small></span>
+                        <span data-buyer-grade="内爆"><b id="buyerPriceInterior">¥60</b><small>内爆</small></span>
                       </div>
                     </section>
 
