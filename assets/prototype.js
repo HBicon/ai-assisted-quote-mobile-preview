@@ -193,7 +193,6 @@
     flashPriceMedian: $("#flashPriceMedian"),
     flashPriceExpected: $("#flashPriceExpected"),
     detailRegionGrade: $("#detailRegionGrade"),
-    detailGrade: $("#detailGrade"),
     selectedGrade: $("#selectedGrade"),
     detailTags: $("#detailTags"),
     issueSelectionSummary: $("#issueSelectionSummary"),
@@ -453,7 +452,7 @@
     const order = getCurrentOrder();
     const detailGradePrices = [1, 0.92, 0.82, 0.7, 0.6, 0.5];
     elements.detailModel.textContent = order.model;
-    elements.detailOrderId.textContent = `订单 ${order.id}`;
+    elements.detailOrderId.textContent = order.id;
     elements.detailImei.textContent = order.imei;
     elements.detailExpectedPrice.textContent = formatMoney(order.expected);
     elements.flashPriceLow.textContent = formatMoney(Math.round(order.expected * 0.96));
@@ -462,7 +461,6 @@
     $$(".grading-price-grid b").forEach((price, index) => {
       price.textContent = formatMoney(Math.round(order.expected * detailGradePrices[index]));
     });
-    elements.detailGrade.textContent = order.grade;
     elements.selectedGrade.textContent = order.grade;
     elements.detailCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
     elements.quoteCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";

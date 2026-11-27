@@ -102,7 +102,7 @@
       <p class="sidebar-eyebrow">设计取舍</p>
       <ol class="principle-list">
         <li><span>01</span><p><b>先处理最急单</b>时效和预出价前置到卡片首屏。</p></li>
-        <li><span>02</span><p><b>AI 结论可解释</b>命中项、可选减扣与可信度分层呈现。</p></li>
+        <li><span>02</span><p><b>AI 结论可解释</b>命中项与可选减扣分层呈现。</p></li>
         <li><span>03</span><p><b>报价随时可达</b>详情底部固定入口，减少来回滚动。</p></li>
       </ol>
       <div class="scope-note">
@@ -200,7 +200,7 @@
                   <button class="icon-button" id="backToList" type="button" aria-label="返回待报价列表">
                     <svg><use href="#i-arrow-left"></use></svg>
                   </button>
-                  <div><small>报价详情</small><strong id="detailOrderId">订单 CB-2603-0185</strong></div>
+                  <div><small>订单 <span id="detailOrderId">CB-2603-0185</span></small><strong id="detailRegionGrade">海南 · 靓机</strong></div>
                   <span class="header-timer" aria-label="剩余报价时间">
                     <svg><use href="#i-clock"></use></svg><b id="detailCountdown">01:50</b>
                   </span>
@@ -244,19 +244,17 @@
                         </div>
                       </div>
                     </div>
-                    <div class="order-meta-grid">
-                      <span><small>订单编号</small><b>CB-2603-0185</b></span>
-                      <span><small>地区 / 成色</small><b id="detailRegionGrade">海南 · 靓机</b></span>
-                      <span><small>预出价</small><b class="price-emphasis" id="detailExpectedPrice">¥100</b></span>
-                    </div>
                   </section>
 
                   <section class="analysis-card" aria-labelledby="analysis-heading">
                     <div class="ai-analysis-head">
-                      <span class="ai-orb" aria-hidden="true"><svg><use href="#i-ai"></use></svg></span>
-                      <div>
-                        <p><small>AI 成色识别</small><span>可信度 92%</span></p>
-                        <h2 id="analysis-heading"><span id="detailGrade">靓机</span> <b>·</b> 屏幕与边框状态良好</h2>
+                      <div class="ai-analysis-title">
+                        <span class="ai-orb" aria-hidden="true"><svg><use href="#i-ai"></use></svg></span>
+                        <h2 id="analysis-heading">AI成色识别</h2>
+                      </div>
+                      <div class="analysis-price">
+                        <small>预出价</small>
+                        <strong id="detailExpectedPrice">¥100</strong>
                       </div>
                     </div>
 
