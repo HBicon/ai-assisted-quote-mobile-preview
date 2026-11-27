@@ -152,6 +152,21 @@
                 </header>
 
                 <div class="list-scroll" id="listScroll">
+                  <nav class="status-tabs" aria-label="报价状态筛选">
+                    <button class="is-active" type="button" data-status-tab="pending" role="tab" aria-selected="true">
+                      <span>待报价</span><em id="statusPendingCount">3</em>
+                    </button>
+                    <button type="button" data-status-tab="quoting" role="tab" aria-selected="false">
+                      <span>报价中</span><em id="statusQuotingCount">1</em>
+                    </button>
+                    <button type="button" data-status-tab="quoted" role="tab" aria-selected="false">
+                      <span>已报价</span><em id="statusQuotedCount">1</em>
+                    </button>
+                    <button type="button" data-status-tab="unquoted" role="tab" aria-selected="false">
+                      <span>未报价</span><em id="statusUnquotedCount">1</em>
+                    </button>
+                  </nav>
+
                   <section class="filter-sticky advanced-filters" aria-label="订单高级筛选">
                     <div class="advanced-filter-grid">
                       <button class="filter-field" id="filterBrandTrigger" type="button" data-open-filter="brand" aria-label="筛选品牌" aria-expanded="false" aria-controls="filterPopover">
@@ -186,13 +201,6 @@
 
                   <p class="list-end">数据为脱敏演示 · 已加载全部订单</p>
                 </div>
-
-                <nav class="bottom-nav list-bottom-nav" aria-label="主导航">
-                  <button class="is-active" type="button"><svg><use href="#i-home"></use></svg><span>待报价</span></button>
-                  <button type="button" data-demo-nav="历史报价"><svg><use href="#i-history"></use></svg><span>历史报价</span></button>
-                  <button type="button" data-demo-nav="价格管理"><svg><use href="#i-price"></use></svg><span>价格</span></button>
-                  <button type="button" data-demo-nav="我的"><svg><use href="#i-user"></use></svg><span>我的</span></button>
-                </nav>
               </section>
 
               <section class="app-page" id="detailPage" data-page="detail" aria-label="报价详情">

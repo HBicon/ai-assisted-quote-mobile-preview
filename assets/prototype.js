@@ -131,11 +131,12 @@
       title: "待报价列表",
       summary: "先看时效与预出价，再用低成本筛选缩小范围。列表卡片同时承担摘要、倒计时和详情入口。",
       points: [
-        "高级筛选只保留品牌、AI 成色和价格段，数量角标随组合条件更新。",
+        "顶部按待报价、报价中、已报价和未报价切换订单状态。",
+        "高级筛选保留品牌、AI 成色和价格段，数量角标随组合条件更新。",
         "订单卡片显示机型、配置、成色、预出价和紧迫性。",
-        "点击整张订单卡片进入报价详情。"
+        "底部导航移除，点击整张订单卡片进入报价详情。"
       ],
-      interaction: "点击品牌、AI 成色或价格段直接展开选项，选择后立即筛选，三项条件可组合使用。"
+      interaction: "先切换报价状态，再按品牌、AI 成色或价格段筛选；四类条件可组合使用。"
     },
     detail: {
       index: "02",
@@ -179,6 +180,10 @@
     filterBrandCount: $("#filterBrandCount"),
     filterGradeCount: $("#filterGradeCount"),
     filterPriceCount: $("#filterPriceCount"),
+    statusPendingCount: $("#statusPendingCount"),
+    statusQuotingCount: $("#statusQuotingCount"),
+    statusQuotedCount: $("#statusQuotedCount"),
+    statusUnquotedCount: $("#statusUnquotedCount"),
     advancedFilters: $(".advanced-filters"),
     filterPopover: $("#filterPopover"),
     backdrop: $("#sheetBackdrop"),
@@ -268,6 +273,24 @@
 
   function getFacetCount(filterName, value) {
     return orders.filter((order) => matchesFilters(order, { facetName: filterName, facetValue: value })).length;
+  }
+
+  function updateStatusTabs() {
+    const statusCounts = {
+      pending: elements.statusPendingCount,
+      quoting: elements.statusQuotingCount,
+      quoted: elements.statusQuotedCount,
+      unquoted: elements.statusUnquotedCount
+    };
+    Object.entries(statusCounts).forEach(([status, element]) => {
+      element.textContent = String(orders.filter((order) => order.status === status).length);
+    });
+    $$("[data-status-tab]").forEach((tab) => {
+      const isActive = tab.dataset.statusTab === state.status;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+    });
   }
 
   function cardTemplate(order) {
@@ -422,8 +445,9 @@
     elements.orderList.innerHTML = visible.map(cardTemplate).join("");
     elements.orderList.hidden = visible.length === 0;
     elements.listEmpty.hidden = visible.length !== 0;
-    elements.resultTitle.textContent = statusLabel(state.status) + (state.status === "pending" ? "订单" : "");
+    elements.resultTitle.textContent = `${statusLabel(state.status)}订单`;
     elements.resultCount.textContent = `${visible.length} 单`;
+    updateStatusTabs();
     updateFilterFields();
     bindOrderCards();
     if (announce) showToast(`已切换为${statusLabel(state.status)}，共 ${visible.length} 单`);
@@ -672,6 +696,15 @@
     $$("[data-open-filter]").forEach((button) => {
       button.addEventListener("click", () => openFilterPopover(button.dataset.openFilter));
     });
+
+    $$("[data-status-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (state.status === tab.dataset.statusTab) return;
+        state.status = tab.dataset.statusTab;
+        closeFilterPopover();
+        renderOrders({ announce: true });
+      });
+    });
     $("#backToList").addEventListener("click", () => showList());
     $("#skipOrder").addEventListener("click", skipCurrentOrder);
     $("#openQuote").addEventListener("click", openQuoteSheet);
@@ -717,10 +750,6 @@
     document.addEventListener("click", (event) => {
       if (!state.openFilter) return;
       if (!elements.advancedFilters.contains(event.target)) closeFilterPopover();
-    });
-
-    $$("[data-demo-nav]").forEach((button) => {
-      button.addEventListener("click", () => showToast(`${button.dataset.demoNav}将在后续移动端版本展开`));
     });
 
     $(".notification-button").addEventListener("click", () => showToast("暂无新消息，订单结果会在这里通知你"));
