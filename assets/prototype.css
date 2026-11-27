@@ -1801,60 +1801,63 @@ svg {
   margin-bottom: 9px;
 }
 
-.flash-price-panel .reference-grid {
-  margin-top: 0;
+.buyer-current-price {
+  display: flex;
+  min-height: 57px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e5e9ec;
+  border-radius: 9px;
+  background: #fbfcfc;
 }
 
-.flash-price-panel .reference-grid b {
-  font-size: 12px;
-}
-
-.reference-grid {
-  display: grid;
-  gap: 6px;
-  margin-top: 10px;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.reference-grid span {
+.buyer-current-price span {
   display: grid;
   gap: 4px;
-  padding: 9px 8px;
-  border-radius: 8px;
-  background: #f6f8f9;
 }
 
-.reference-grid small {
+.buyer-current-price small {
   color: #89949c;
   font-size: 7px;
 }
 
-.reference-grid b {
+.buyer-current-price span b {
+  color: #5f6d76;
   font-size: 11px;
 }
 
-.reference-grid b.accent {
-  color: var(--primary);
+.buyer-current-price > strong {
+  color: #26343e;
+  font-size: 18px;
 }
 
-.reference-hint {
-  display: flex;
-  align-items: flex-start;
-  gap: 5px;
-  margin: 9px 0 0;
-  padding: 7px 8px;
-  border-radius: 7px;
-  background: var(--ai-soft);
-  color: #6357bd;
-  font-size: 8px;
-  line-height: 1.45;
+.flash-grade-grid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.reference-hint svg {
-  width: 10px;
-  height: 10px;
-  flex: 0 0 auto;
-  margin-top: 1px;
+.flash-grade-grid span {
+  display: grid;
+  min-height: 54px;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 9px 8px;
+  border: 1px solid #e5e9ec;
+  border-radius: 8px;
+  background: #fbfcfc;
+}
+
+.flash-grade-grid small {
+  color: #89949c;
+  font-size: 7px;
+}
+
+.flash-grade-grid b {
+  font-size: 13px;
 }
 
 .detail-bottom-space {
@@ -2114,32 +2117,6 @@ svg {
   font-size: 7px;
 }
 
-.grading-price-grid {
-  display: grid;
-  gap: 6px;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.grading-price-grid span {
-  display: grid;
-  min-height: 52px;
-  place-content: center;
-  justify-items: center;
-  gap: 3px;
-  border: 1px solid #e5e9ec;
-  border-radius: 8px;
-  background: #fbfcfc;
-}
-
-.grading-price-grid b {
-  font-size: 12px;
-}
-
-.grading-price-grid small {
-  color: #89949c;
-  font-size: 7px;
-}
-
 .price-input-panel {
   display: grid;
   margin-top: 12px;
@@ -2234,24 +2211,6 @@ svg {
   color: #5f6d76;
   font-size: 9px;
   font-weight: 650;
-}
-
-.price-help {
-  display: flex;
-  align-items: flex-start;
-  gap: 5px;
-  margin: 8px 0 0;
-  color: #7c8891;
-  font-size: 8px;
-  line-height: 1.55;
-}
-
-.price-help svg {
-  width: 10px;
-  height: 10px;
-  flex: 0 0 auto;
-  margin-top: 1px;
-  color: var(--ai);
 }
 
 .quote-actions {

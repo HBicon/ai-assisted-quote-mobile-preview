@@ -153,9 +153,9 @@
       title: "提交报价",
       summary: "报价面板先展示买家价格，再衔接闪回有品价格、金额输入和微调操作，让价格比较集中发生在提交前。",
       points: [
-        "买家价格与闪回有品价格上下对照，避免详情页重复展示。",
-        "数字键盘与 ±10 / ±50 快捷调整并存。",
-        "提交前明确参考价不是成交承诺。"
+        "买家价格只展示当前成色与对应金额。",
+        "闪回有品价格并列展示靓机、小花、外爆和内爆。",
+        "数字键盘与 ±10 / ±50 快捷调整并存。"
       ],
       interaction: "输入或快捷调整金额后确认报价；成功状态提供结果等待反馈。"
     }
@@ -189,9 +189,12 @@
     detailOrderId: $("#detailOrderId"),
     detailImei: $("#detailImei"),
     detailExpectedPrice: $("#detailExpectedPrice"),
-    flashPriceLow: $("#flashPriceLow"),
-    flashPriceMedian: $("#flashPriceMedian"),
-    flashPriceExpected: $("#flashPriceExpected"),
+    buyerGrade: $("#buyerGrade"),
+    buyerPrice: $("#buyerPrice"),
+    flashPriceExcellent: $("#flashPriceExcellent"),
+    flashPriceSmall: $("#flashPriceSmall"),
+    flashPriceExterior: $("#flashPriceExterior"),
+    flashPriceInterior: $("#flashPriceInterior"),
     detailRegionGrade: $("#detailRegionGrade"),
     selectedGrade: $("#selectedGrade"),
     detailTags: $("#detailTags"),
@@ -455,12 +458,12 @@
     elements.detailOrderId.textContent = order.id;
     elements.detailImei.textContent = order.imei;
     elements.detailExpectedPrice.textContent = formatMoney(order.expected);
-    elements.flashPriceLow.textContent = formatMoney(Math.round(order.expected * 0.96));
-    elements.flashPriceMedian.textContent = formatMoney(order.expected);
-    elements.flashPriceExpected.textContent = formatMoney(order.expected);
-    $$(".grading-price-grid b").forEach((price, index) => {
-      price.textContent = formatMoney(Math.round(order.expected * detailGradePrices[index]));
-    });
+    elements.buyerGrade.textContent = order.grade;
+    elements.buyerPrice.textContent = formatMoney(order.expected);
+    elements.flashPriceExcellent.textContent = formatMoney(Math.round(order.expected * detailGradePrices[0]));
+    elements.flashPriceSmall.textContent = formatMoney(Math.round(order.expected * detailGradePrices[1]));
+    elements.flashPriceExterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[3]));
+    elements.flashPriceInterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[4]));
     elements.selectedGrade.textContent = order.grade;
     elements.detailCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
     elements.quoteCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";

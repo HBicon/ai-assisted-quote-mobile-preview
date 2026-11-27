@@ -324,29 +324,25 @@
                   <div class="sheet-scroll quote-scroll">
                     <section class="price-reference-panel buyer-price-panel" aria-labelledby="buyerPriceHeading">
                       <div class="panel-heading"><strong id="buyerPriceHeading">买家价格</strong><span>已脱敏聚合</span></div>
-                      <div class="grading-price-grid">
-                        <span><b>¥100</b><small>靓机</small></span>
-                        <span><b>¥92</b><small>小花</small></span>
-                        <span><b>¥82</b><small>大花</small></span>
-                        <span><b>¥70</b><small>外爆</small></span>
-                        <span><b>¥60</b><small>内爆</small></span>
-                        <span><b>¥50</b><small>其他</small></span>
+                      <div class="buyer-current-price">
+                        <span><small>当前成色</small><b id="buyerGrade">靓机</b></span>
+                        <strong id="buyerPrice">¥100</strong>
                       </div>
                     </section>
 
                     <section class="reference-card flash-price-panel" aria-labelledby="flashPriceHeading">
                       <div class="panel-heading"><strong id="flashPriceHeading">闪回有品价格</strong><span>刚刚更新</span></div>
-                      <div class="reference-grid">
-                        <span><small>同成色最低</small><b id="flashPriceLow">¥96</b></span>
-                        <span><small>同成色中位</small><b id="flashPriceMedian">¥100</b></span>
-                        <span><small>闪回预估价</small><b class="accent" id="flashPriceExpected">¥100</b></span>
+                      <div class="flash-grade-grid">
+                        <span><b id="flashPriceExcellent">¥100</b><small>靓机</small></span>
+                        <span><b id="flashPriceSmall">¥92</b><small>小花</small></span>
+                        <span><b id="flashPriceExterior">¥70</b><small>外爆</small></span>
+                        <span><b id="flashPriceInterior">¥60</b><small>内爆</small></span>
                       </div>
-                      <p class="reference-hint"><svg><use href="#i-ai"></use></svg>参考价只辅助判断，请结合买家价格、库存策略和利润边界确认报价。</p>
                     </section>
 
                     <label class="price-input-panel">
                       <span><small>你的报价</small><b>参考预出价 <i id="pricingExpected">¥100</i></b></span>
-                      <span class="price-input-wrap"><i>¥</i><input id="quoteInput" type="number" inputmode="decimal" min="0" step="1" placeholder="请输入报价金额" aria-describedby="priceHelp"></span>
+                      <span class="price-input-wrap"><i>¥</i><input id="quoteInput" type="number" inputmode="decimal" min="0" step="1" placeholder="请输入报价金额"></span>
                     </label>
                     <div class="quick-adjust" aria-label="快速调整报价">
                       <button type="button" data-adjust="-50">−50</button>
@@ -354,7 +350,6 @@
                       <button type="button" data-adjust="10">+10</button>
                       <button type="button" data-adjust="50">+50</button>
                     </div>
-                    <p class="price-help" id="priceHelp"><svg><use href="#i-ai"></use></svg>系统仅提供参考信息，最终报价由你确认，不代表成交承诺。</p>
                   </div>
                   <div class="sheet-actions quote-actions">
                     <button class="secondary-action" type="button" data-close-sheet="quoteSheet">稍后处理</button>
