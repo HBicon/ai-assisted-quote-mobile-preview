@@ -11,6 +11,8 @@
       countdown: 110,
       submitted: "7 分钟前",
       status: "pending",
+      source: "门店提交",
+      category: "手机",
       image: "assets/phone-front.svg",
       imei: "3102 **** 4821",
       scarcity: "竞价稀缺"
@@ -26,6 +28,8 @@
       countdown: 286,
       submitted: "12 分钟前",
       status: "pending",
+      source: "买家提交",
+      category: "手机",
       image: "assets/phone-stack.svg",
       imei: "3567 **** 0914",
       scarcity: "同类 6 人报价"
@@ -41,6 +45,8 @@
       countdown: 520,
       submitted: "18 分钟前",
       status: "pending",
+      source: "门店提交",
+      category: "手机",
       image: "assets/phone-angle.svg",
       imei: "8614 **** 3382",
       scarcity: "新订单"
@@ -56,6 +62,8 @@
       countdown: 345,
       submitted: "24 分钟前",
       status: "quoting",
+      source: "门店提交",
+      category: "手机",
       image: "assets/phone-front.svg",
       imei: "8620 **** 7105",
       scarcity: "报价中"
@@ -71,6 +79,8 @@
       countdown: 0,
       submitted: "今天 09:42",
       status: "quoted",
+      source: "买家提交",
+      category: "手机",
       image: "assets/phone-angle.svg",
       imei: "4983 **** 2210",
       scarcity: "已报价"
@@ -86,6 +96,8 @@
       countdown: 598,
       submitted: "今天 09:36",
       status: "unquoted",
+      source: "门店提交",
+      category: "手机",
       image: "assets/phone-stack.svg",
       imei: "1107 **** 5668",
       scarcity: "待处理"
@@ -94,15 +106,19 @@
 
   const state = {
     status: "pending",
+    source: "all",
+    category: "all",
     brand: "all",
     grade: "all",
-    price: "all",
     sort: "time",
+    schemeActive: true,
     currentOrderId: orders[0].id,
     sheetDraft: {
+      source: "all",
+      category: "all",
       brand: "all",
       grade: "all",
-      price: "all"
+      sort: "time"
     },
     galleryIndex: 0,
     quotePrice: 100,
@@ -123,10 +139,10 @@
       summary: "先看时效与预出价，再用低成本筛选缩小范围。列表卡片同时承担摘要、倒计时和详情入口。",
       points: [
         "概览只保留待处理量、最早截止和今日进度。",
-        "状态与品牌筛选吸顶，翻看订单时随时切换。",
+        "高级筛选集中字段和方案，翻看订单时随时调整。",
         "每张订单直接显示机型、配置、成色、预出价和紧迫性。"
       ],
-      interaction: "点击任一订单进入详情；右上角筛选可组合品牌、成色和价格。"
+      interaction: "点击任一筛选字段打开选项面板，可组合订单来源、品类、品牌、分类和订单时间。"
     },
     detail: {
       index: "02",
@@ -166,8 +182,14 @@
     resultCount: $("#orderResultCount"),
     pendingCount: $("#pendingCount"),
     earliestTimer: $("#earliestTimer"),
-    filterSummary: $("#filterSummary"),
-    sortToggle: $("#sortToggle"),
+    filterSourceValue: $("#filterSourceValue"),
+    filterCategoryValue: $("#filterCategoryValue"),
+    filterBrandValue: $("#filterBrandValue"),
+    filterGradeValue: $("#filterGradeValue"),
+    filterSortValue: $("#filterSortValue"),
+    activeScheme: $("#activeScheme"),
+    schemeEmpty: $("#schemeEmpty"),
+    newScheme: $("#newScheme"),
     backdrop: $("#sheetBackdrop"),
     filterSheet: $("#filterSheet"),
     quoteSheet: $("#quoteSheet"),
@@ -225,20 +247,16 @@
   function getVisibleOrders() {
     const visible = orders.filter((order) => {
       const statusMatch = order.status === state.status;
+      const sourceMatch = state.source === "all" || order.source === state.source;
+      const categoryMatch = state.category === "all" || order.category === state.category;
       const brandMatch = state.brand === "all" || order.brand === state.brand;
       const gradeMatch = state.grade === "all" || order.grade === state.grade;
-      const priceMatch =
-        state.price === "all" ||
-        (state.price === "low" && order.expected < 500) ||
-        (state.price === "mid" && order.expected >= 500 && order.expected < 1000) ||
-        (state.price === "high" && order.expected >= 1000);
-      return statusMatch && brandMatch && gradeMatch && priceMatch;
+      return statusMatch && sourceMatch && categoryMatch && brandMatch && gradeMatch;
     });
 
     return visible.sort((a, b) => {
-      if (state.sort === "price") return b.expected - a.expected;
-      if (a.countdown === 0) return 1;
-      if (b.countdown === 0) return -1;
+      if (state.sort === "latest") return b.countdown - a.countdown;
+      if (state.sort === "newest") return orders.indexOf(a) - orders.indexOf(b);
       return a.countdown - b.countdown;
     });
   }
@@ -283,11 +301,6 @@
     const earliest = pending.length ? Math.min(...pending.map((order) => order.countdown)) : 0;
     elements.earliestTimer.textContent = pending.length ? formatClock(earliest) : "--:--";
 
-    $$(".status-tabs button").forEach((button) => {
-      const status = button.dataset.statusFilter;
-      const badge = $("b", button);
-      if (badge) badge.textContent = orders.filter((order) => order.status === status).length;
-    });
   }
 
   function setSelected(buttons, predicate) {
@@ -298,10 +311,6 @@
     });
   }
 
-  function syncBrandChips() {
-    setSelected($$("#brandChips [data-brand-filter]"), (button) => button.dataset.brandFilter === state.brand);
-  }
-
   function syncSheetOptions() {
     $$("#filterSheet [data-sheet-filter]").forEach((button) => {
       const key = button.dataset.sheetFilter;
@@ -309,16 +318,18 @@
     });
   }
 
-  function updateFilterSummary() {
-    const brand = state.brand === "all" ? "全部品牌" : state.brand;
-    const grade = state.grade === "all" ? "全部成色" : state.grade;
-    const price = {
-      all: "全部价格",
-      low: "¥500 以下",
-      mid: "¥500–999",
-      high: "¥1,000 以上"
-    }[state.price];
-    elements.filterSummary.textContent = `${brand} · ${grade} · ${price}`;
+  function updateFilterFields() {
+    elements.filterSourceValue.textContent = state.source === "all" ? "全部" : state.source;
+    elements.filterCategoryValue.textContent = state.category === "all" ? "全部" : state.category;
+    elements.filterBrandValue.textContent = state.brand === "all" ? "全部" : state.brand;
+    elements.filterGradeValue.textContent = state.grade === "all" ? "全部" : state.grade;
+    elements.filterSortValue.textContent = {
+      time: "优先报最早订单",
+      latest: "最晚截止优先",
+      newest: "最新订单优先"
+    }[state.sort];
+    elements.activeScheme.hidden = !state.schemeActive;
+    elements.schemeEmpty.hidden = state.schemeActive;
   }
 
   function renderOrders({ announce = false } = {}) {
@@ -329,8 +340,7 @@
     elements.resultTitle.textContent = statusLabel(state.status) + (state.status === "pending" ? "订单" : "");
     elements.resultCount.textContent = `${visible.length} 单`;
     updateCounts();
-    syncBrandChips();
-    updateFilterSummary();
+    updateFilterFields();
     bindOrderCards();
     if (announce) showToast(`已切换为${statusLabel(state.status)}，共 ${visible.length} 单`);
   }
@@ -420,17 +430,30 @@
   function closeSheets({ preserveBackdrop = false } = {}) {
     elements.filterSheet.hidden = true;
     elements.quoteSheet.hidden = true;
+    $$(".filter-field").forEach((field) => field.classList.remove("is-open"));
+    $$("#filterSheet [id^='filterSection-']").forEach((section) => section.classList.remove("is-focus"));
     if (!preserveBackdrop) elements.backdrop.hidden = true;
   }
 
-  function openFilterSheet() {
+  function openFilterSheet(target = "source") {
     state.sheetDraft = {
+      source: state.source,
+      category: state.category,
       brand: state.brand,
       grade: state.grade,
-      price: state.price
+      sort: state.sort
     };
     syncSheetOptions();
     openSheet(elements.filterSheet);
+    const targetField = $(`[data-open-filter="${target}"]`);
+    if (targetField) targetField.classList.add("is-open");
+    const targetSection = $(`#filterSection-${target}`);
+    if (targetSection) {
+      targetSection.classList.add("is-focus");
+      window.requestAnimationFrame(() => {
+        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   }
 
   function openQuoteSheet() {
@@ -506,23 +529,9 @@
   }
 
   function bindEvents() {
-    $$(".status-tabs [data-status-filter]").forEach((button) => {
-      button.addEventListener("click", () => {
-        state.status = button.dataset.statusFilter;
-        setSelected($$(".status-tabs [data-status-filter]"), (item) => item === button);
-        elements.listScroll.scrollTo({ top: Math.max(180, elements.listScroll.scrollTop), behavior: "smooth" });
-        renderOrders({ announce: true });
-      });
+    $$("[data-open-filter]").forEach((button) => {
+      button.addEventListener("click", () => openFilterSheet(button.dataset.openFilter));
     });
-
-    $$("#brandChips [data-brand-filter]").forEach((button) => {
-      button.addEventListener("click", () => {
-        state.brand = button.dataset.brandFilter;
-        renderOrders({ announce: true });
-      });
-    });
-
-    $("#openFilter").addEventListener("click", openFilterSheet);
     $("#backToList").addEventListener("click", () => showList());
     $("#openQuote").addEventListener("click", openQuoteSheet);
     $("#submitQuote").addEventListener("click", submitQuote);
@@ -550,9 +559,11 @@
     });
 
     $("#applyFilters").addEventListener("click", () => {
+      state.source = state.sheetDraft.source;
+      state.category = state.sheetDraft.category;
       state.brand = state.sheetDraft.brand;
       state.grade = state.sheetDraft.grade;
-      state.price = state.sheetDraft.price;
+      state.sort = state.sheetDraft.sort;
       closeSheets();
       renderOrders({ announce: true });
       elements.listScroll.scrollTo({ top: 170, behavior: "smooth" });
@@ -560,22 +571,33 @@
     });
 
     $("#resetSheetFilters").addEventListener("click", () => {
-      state.sheetDraft = { brand: "all", grade: "all", price: "all" };
+      state.sheetDraft = {
+        source: "all",
+        category: "all",
+        brand: "all",
+        grade: "all",
+        sort: "time"
+      };
       syncSheetOptions();
     });
 
     $("#clearFilters").addEventListener("click", () => {
+      state.source = "all";
+      state.category = "all";
       state.brand = "all";
       state.grade = "all";
-      state.price = "all";
+      state.sort = "time";
       renderOrders({ announce: true });
     });
 
-    elements.sortToggle.addEventListener("click", () => {
-      state.sort = state.sort === "time" ? "price" : "time";
-      elements.sortToggle.firstChild.textContent = state.sort === "time" ? "时效优先 " : "价格从高到低 ";
-      renderOrders();
-      showToast(state.sort === "time" ? "已按时效排序" : "已按预出价从高到低排序");
+    elements.activeScheme.addEventListener("click", () => {
+      state.schemeActive = false;
+      updateFilterFields();
+      showToast("已移除“成色+价格维护”方案，当前高级筛选保持不变");
+    });
+
+    elements.newScheme.addEventListener("click", () => {
+      showToast("新建方案将在后续版本接入");
     });
 
     $$("[data-demo-nav]").forEach((button) => {

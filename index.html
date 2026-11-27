@@ -171,28 +171,36 @@
                     </div>
                   </section>
 
-                  <section class="filter-sticky" aria-label="订单快捷筛选">
-                    <div class="status-tabs" role="tablist" aria-label="报价状态">
-                      <button class="is-active" type="button" data-status-filter="pending" role="tab" aria-selected="true">待报价 <b>3</b></button>
-                      <button type="button" data-status-filter="quoting" role="tab" aria-selected="false">报价中 <b>1</b></button>
-                      <button type="button" data-status-filter="quoted" role="tab" aria-selected="false">已报价</button>
-                      <button type="button" data-status-filter="unquoted" role="tab" aria-selected="false">未报价</button>
-                    </div>
-                    <div class="brand-filter-row">
-                      <div class="brand-chips" id="brandChips" aria-label="品牌筛选">
-                        <button class="brand-chip is-active" type="button" data-brand-filter="all">全部</button>
-                        <button class="brand-chip" type="button" data-brand-filter="苹果">苹果 <i>1</i></button>
-                        <button class="brand-chip" type="button" data-brand-filter="华为">华为</button>
-                        <button class="brand-chip" type="button" data-brand-filter="小米">小米</button>
-                        <button class="brand-chip" type="button" data-brand-filter="vivo">vivo</button>
+                  <section class="filter-sticky advanced-filters" aria-label="订单高级筛选">
+                    <div class="advanced-filter-row">
+                      <span class="filter-row-label">高级筛选</span>
+                      <div class="filter-control-scroll">
+                        <button class="filter-field" type="button" data-open-filter="source" aria-label="筛选订单来源">
+                          <span>订单来源</span><b id="filterSourceValue">全部</b><i class="filter-count" aria-label="3 个待处理订单">3</i>
+                        </button>
+                        <button class="filter-field" type="button" data-open-filter="category" aria-label="筛选品类">
+                          <span>品类</span><b id="filterCategoryValue">全部</b><i class="filter-count">3</i>
+                        </button>
+                        <button class="filter-field" type="button" data-open-filter="brand" aria-label="筛选品牌">
+                          <span>品牌</span><b id="filterBrandValue">全部</b><i class="filter-count">1</i>
+                        </button>
+                        <button class="filter-field" type="button" data-open-filter="grade" aria-label="筛选分类">
+                          <span>分类</span><b id="filterGradeValue">全部</b><i class="filter-count">2</i>
+                        </button>
+                        <button class="filter-field" type="button" data-open-filter="sort" aria-label="调整订单时间排序">
+                          <span>订单时间</span><b id="filterSortValue">优先报最早订单</b><i class="filter-count">3</i>
+                        </button>
                       </div>
-                      <button class="filter-button" id="openFilter" type="button" aria-label="打开更多筛选">
-                        <svg><use href="#i-filter"></use></svg>
-                      </button>
                     </div>
-                    <div class="active-filter-line">
-                      <span id="filterSummary">全部品牌 · 全部成色 · 全部价格</span>
-                      <button type="button" id="sortToggle">时效优先 <svg><use href="#i-chevron-down"></use></svg></button>
+                    <div class="scheme-filter-row">
+                      <span class="filter-row-label">方案选择</span>
+                      <div class="scheme-control-line">
+                        <button class="scheme-chip" id="activeScheme" type="button" aria-label="移除成色加价格维护方案">
+                          <span>成色+价格维护</span><svg aria-hidden="true"><use href="#i-close"></use></svg>
+                        </button>
+                        <span class="scheme-empty" id="schemeEmpty" hidden>未选择方案</span>
+                        <button class="new-scheme-button" id="newScheme" type="button"><span aria-hidden="true">+</span> 新建方案</button>
+                      </div>
                     </div>
                   </section>
 
@@ -206,7 +214,7 @@
                   <div class="list-empty" id="listEmpty" hidden>
                     <span><svg><use href="#i-search"></use></svg></span>
                     <strong>当前筛选下没有订单</strong>
-                    <p>换个品牌或成色看看，也可以清除筛选恢复全部待报价。</p>
+                    <p>调整高级筛选或更换方案，也可以清除筛选恢复全部待报价。</p>
                     <button type="button" id="clearFilters">清除筛选</button>
                   </div>
 
@@ -351,7 +359,23 @@
                   <button class="sheet-close" type="button" data-close-sheet="filterSheet" aria-label="关闭筛选"><svg><use href="#i-close"></use></svg></button>
                 </div>
                 <div class="sheet-scroll">
-                  <fieldset>
+                  <fieldset id="filterSection-source">
+                    <legend>订单来源</legend>
+                    <div class="sheet-options">
+                      <button class="is-active" type="button" data-sheet-filter="source" data-value="all">全部</button>
+                      <button type="button" data-sheet-filter="source" data-value="门店提交">门店提交</button>
+                      <button type="button" data-sheet-filter="source" data-value="买家提交">买家提交</button>
+                    </div>
+                  </fieldset>
+                  <fieldset id="filterSection-category">
+                    <legend>品类</legend>
+                    <div class="sheet-options">
+                      <button class="is-active" type="button" data-sheet-filter="category" data-value="all">全部</button>
+                      <button type="button" data-sheet-filter="category" data-value="手机">手机</button>
+                      <button type="button" data-sheet-filter="category" data-value="平板">平板</button>
+                    </div>
+                  </fieldset>
+                  <fieldset id="filterSection-brand">
                     <legend>品牌</legend>
                     <div class="sheet-options">
                       <button class="is-active" type="button" data-sheet-filter="brand" data-value="all">全部</button>
@@ -361,8 +385,8 @@
                       <button type="button" data-sheet-filter="brand" data-value="vivo">vivo</button>
                     </div>
                   </fieldset>
-                  <fieldset>
-                    <legend>AI 成色</legend>
+                  <fieldset id="filterSection-grade">
+                    <legend>分类</legend>
                     <div class="sheet-options">
                       <button class="is-active" type="button" data-sheet-filter="grade" data-value="all">全部</button>
                       <button type="button" data-sheet-filter="grade" data-value="靓机">靓机</button>
@@ -371,13 +395,12 @@
                       <button type="button" data-sheet-filter="grade" data-value="内爆">内爆</button>
                     </div>
                   </fieldset>
-                  <fieldset>
-                    <legend>预出价</legend>
+                  <fieldset id="filterSection-sort">
+                    <legend>订单时间</legend>
                     <div class="sheet-options">
-                      <button class="is-active" type="button" data-sheet-filter="price" data-value="all">全部</button>
-                      <button type="button" data-sheet-filter="price" data-value="low">¥500 以下</button>
-                      <button type="button" data-sheet-filter="price" data-value="mid">¥500–999</button>
-                      <button type="button" data-sheet-filter="price" data-value="high">¥1,000 以上</button>
+                      <button class="is-active" type="button" data-sheet-filter="sort" data-value="time">优先报最早订单</button>
+                      <button type="button" data-sheet-filter="sort" data-value="latest">最晚截止优先</button>
+                      <button type="button" data-sheet-filter="sort" data-value="newest">最新订单优先</button>
                     </div>
                   </fieldset>
                 </div>
