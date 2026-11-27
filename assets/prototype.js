@@ -104,8 +104,112 @@
     }
   ];
 
+  const regularOrders = [
+    {
+      id: "RO-2603-0218",
+      model: "OPPO R15",
+      brand: "OPPO",
+      category: "手机",
+      storage: "6G+128G",
+      region: "国行",
+      grade: "小花",
+      expected: 320,
+      countdown: 6 * 60 + 58,
+      source: "门店",
+      status: "pending",
+      image: "assets/phone-front.svg",
+      scarcity: "",
+      photoCount: 8
+    },
+    {
+      id: "RO-2603-0217",
+      model: "其他机型",
+      brand: "其他",
+      category: "其他",
+      storage: "8G+256G",
+      region: "国行",
+      grade: "小花",
+      expected: 460,
+      countdown: 9 * 60 + 42,
+      source: "闲鱼",
+      status: "pending",
+      image: "assets/phone-angle.svg",
+      scarcity: "竞价稀缺",
+      photoCount: 2
+    },
+    {
+      id: "RO-2603-0215",
+      model: "vivo Y3",
+      brand: "vivo",
+      category: "手机",
+      storage: "4G+64G",
+      region: "国行",
+      grade: "大花",
+      expected: 180,
+      countdown: 9 * 60 + 34,
+      source: "推荐",
+      status: "pending",
+      image: "assets/phone-stack.svg",
+      scarcity: "竞价稀缺",
+      photoCount: 8
+    },
+    {
+      id: "RO-2603-0208",
+      model: "荣耀 Magic6",
+      brand: "荣耀",
+      category: "手机",
+      storage: "12G+256G",
+      region: "国行",
+      grade: "靓机",
+      expected: 2180,
+      countdown: 15 * 60 + 20,
+      source: "推荐",
+      status: "quoting",
+      image: "assets/phone-detail.svg",
+      scarcity: "",
+      photoCount: 4
+    },
+    {
+      id: "RO-2603-0199",
+      model: "iPhone 13",
+      brand: "苹果",
+      category: "手机",
+      storage: "128G",
+      region: "国行",
+      grade: "小花",
+      expected: 1960,
+      countdown: 0,
+      source: "门店",
+      status: "quoted",
+      image: "assets/phone-stack.svg",
+      scarcity: "",
+      photoCount: 8
+    },
+    {
+      id: "RO-2603-0186",
+      model: "Redmi K70",
+      brand: "小米",
+      category: "手机",
+      storage: "12G+256G",
+      region: "国行",
+      grade: "靓机",
+      expected: 1420,
+      countdown: 14 * 60 + 6,
+      source: "闲鱼",
+      status: "unquoted",
+      image: "assets/phone-angle.svg",
+      scarcity: "",
+      photoCount: 6
+    }
+  ];
+
   const state = {
     status: "pending",
+    regularStatus: "pending",
+    regularCategory: "all",
+    regularBrand: "all",
+    regularSource: "all",
+    regularFollowing: new Set(),
     brand: "all",
     grade: "all",
     priceRange: "all",
@@ -113,6 +217,8 @@
     openFilter: null,
     galleryIndex: 0,
     quotePrice: 100,
+    quoteSource: "ai",
+    activeQuoteOrderId: orders[0].id,
     issueSelections: {},
     skippedOrderIds: [],
     activeScene: "list"
@@ -159,6 +265,17 @@
         "数字键盘与 ±10 / ±50 快捷调整并存。"
       ],
       interaction: "输入或快捷调整金额后确认报价；成功状态提供结果等待反馈。"
+    },
+    regular: {
+      index: "04",
+      title: "常规订单",
+      summary: "承接门店、闲鱼、推荐等多来源常规订单，通过报价黄历、状态筛选和一眼可读的倒计时辅助快速扫单。",
+      points: [
+        "报价黄历提示适宜报价时段，降低无效报价。",
+        "状态、品类、品牌和来源筛选集中在订单列表上方。",
+        "顶部 AI辅助入口可随时返回智能识别报价列表。"
+      ],
+      interaction: "切换状态或筛选条件查看订单；点击 AI辅助返回待报价列表，点击立即报价进入报价面板。"
     }
   };
 
@@ -167,9 +284,15 @@
 
   const elements = {
     listPage: $("#listPage"),
+    regularPage: $("#regularOrdersPage"),
     detailPage: $("#detailPage"),
     listScroll: $("#listScroll"),
+    regularScroll: $("#regularScroll"),
     detailScroll: $("#detailScroll"),
+    regularOrderList: $("#regularOrderList"),
+    regularEmpty: $("#regularEmpty"),
+    regularResultTitle: $("#regularResultTitle"),
+    regularResultCount: $("#regularResultCount"),
     orderList: $("#orderList"),
     listEmpty: $("#listEmpty"),
     resultTitle: $("#orderResultTitle"),
@@ -190,6 +313,7 @@
     quoteSheet: $("#quoteSheet"),
     quoteSheetContent: $("#quoteSheetContent"),
     quoteSuccess: $("#quoteSuccess"),
+    finishSuccess: $("#finishSuccess"),
     quoteInput: $("#quoteInput"),
     submitQuote: $("#submitQuote"),
     toast: $("#toast"),
@@ -232,6 +356,14 @@
     return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
   }
 
+  function formatLongClock(totalSeconds) {
+    const safe = Math.max(0, Number(totalSeconds) || 0);
+    const hours = Math.floor(safe / 3600);
+    const minutes = Math.floor((safe % 3600) / 60);
+    const seconds = safe % 60;
+    return [hours, minutes, seconds].map((value) => String(value).padStart(2, "0"));
+  }
+
   function statusLabel(status) {
     return {
       pending: "待报价",
@@ -241,8 +373,103 @@
     }[status] || "待报价";
   }
 
+  function matchesRegularOrder(order, { facetName = null, facetValue = null } = {}) {
+    const matches = (name, currentValue) => currentValue === "all" || order[name] === currentValue;
+    return order.status === state.regularStatus
+      && matches("category", facetName === "category" ? facetValue : state.regularCategory)
+      && matches("brand", facetName === "brand" ? facetValue : state.regularBrand)
+      && matches("source", facetName === "source" ? facetValue : state.regularSource);
+  }
+
+  function getVisibleRegularOrders() {
+    return regularOrders
+      .filter((order) => matchesRegularOrder(order))
+      .sort((a, b) => a.countdown - b.countdown);
+  }
+
+  function regularOrderCardTemplate(order) {
+    const [hours, minutes, seconds] = formatLongClock(order.countdown);
+    const isFollowed = state.regularFollowing.has(order.id);
+    const quoteLabel = order.status === "quoted" ? "查看报价" : "立即报价";
+    const tags = [
+      order.grade ? `<span>${order.grade}</span>` : "",
+      order.scarcity ? `<span class="scarcity">${order.scarcity}</span>` : ""
+    ].join("");
+    return `
+      <article class="regular-order-card" data-regular-order-id="${order.id}">
+        <div class="regular-order-card-head">
+          <div class="regular-order-title">
+            <strong>${order.model}</strong>
+            <span>${order.source}</span>
+          </div>
+          <div class="regular-deadline">
+            <span class="regular-clock" data-regular-countdown="${order.countdown}">
+              <b>${hours}</b><i>:</i><b>${minutes}</b><i>:</i><b>${seconds}</b>
+            </span>
+            <span>${order.countdown > 0 ? "后结束" : "已结束"}</span>
+          </div>
+        </div>
+        <div class="regular-order-card-body">
+          <div class="regular-order-thumb">
+            <img src="${order.image}" alt="">
+            <span>1 / ${order.photoCount}</span>
+          </div>
+          <div class="regular-order-details">
+            <span class="regular-order-spec">${order.storage}</span>
+            <div class="regular-order-tags">${tags}</div>
+          </div>
+        </div>
+        <div class="regular-order-actions">
+          <button class="regular-follow-button${isFollowed ? " is-active" : ""}" type="button" data-regular-follow="${order.id}" aria-pressed="${isFollowed}">${isFollowed ? "已关注" : "关注"}</button>
+          <button class="regular-quote-button" type="button" data-regular-quote="${order.id}">${quoteLabel}</button>
+        </div>
+      </article>
+    `;
+  }
+
+  function updateRegularFilterState() {
+    $$("[data-regular-tab]").forEach((tab) => {
+      const isActive = tab.dataset.regularTab === state.regularStatus;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+    });
+
+    $$("[data-regular-filter]").forEach((button) => {
+      const filterName = button.dataset.regularFilter;
+      const stateKey = `regular${filterName[0].toUpperCase()}${filterName.slice(1)}`;
+      const isActive = state[stateKey] === button.dataset.value;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+      const count = regularOrders.filter((order) => matchesRegularOrder(order, {
+        facetName: filterName,
+        facetValue: button.dataset.value
+      })).length;
+      const countElement = button.querySelector("em");
+      if (countElement) countElement.textContent = String(count);
+    });
+  }
+
+  function renderRegularOrders({ announce = false } = {}) {
+    const visible = getVisibleRegularOrders();
+    elements.regularOrderList.innerHTML = visible.map(regularOrderCardTemplate).join("");
+    elements.regularOrderList.hidden = visible.length === 0;
+    elements.regularEmpty.hidden = visible.length !== 0;
+    elements.regularResultTitle.textContent = `${statusLabel(state.regularStatus)}订单`;
+    elements.regularResultCount.textContent = `${visible.length} 单`;
+    updateRegularFilterState();
+    if (announce) showToast(`常规订单已切换为${statusLabel(state.regularStatus)}，共 ${visible.length} 单`);
+  }
+
   function getCurrentOrder() {
     return orders.find((order) => order.id === state.currentOrderId) || orders[0];
+  }
+
+  function getActiveQuoteOrder() {
+    if (state.quoteSource === "regular") {
+      return regularOrders.find((order) => order.id === state.activeQuoteOrderId) || regularOrders[0];
+    }
+    return orders.find((order) => order.id === state.activeQuoteOrderId) || getCurrentOrder();
   }
 
   const listedBrands = ["苹果", "华为", "小米", "三星", "OPPO", "vivo", "荣耀"];
@@ -481,9 +708,30 @@
   function showList({ updateNotes = true } = {}) {
     closeSheets();
     elements.detailPage.classList.remove("is-active");
+    elements.regularPage.classList.remove("is-active");
     elements.listPage.classList.add("is-active");
     if (updateNotes) updateSceneNotes("list");
     renderOrders();
+  }
+
+  function showRegularOrders({ updateNotes = true } = {}) {
+    closeSheets();
+    elements.listPage.classList.remove("is-active");
+    elements.detailPage.classList.remove("is-active");
+    elements.regularPage.classList.add("is-active");
+    elements.regularScroll.scrollTop = 0;
+    renderRegularOrders();
+    if (updateNotes) updateSceneNotes("regular");
+  }
+
+  function updateActiveSceneNotes() {
+    if (elements.detailPage.classList.contains("is-active")) {
+      updateSceneNotes("detail");
+    } else if (elements.regularPage.classList.contains("is-active")) {
+      updateSceneNotes("regular");
+    } else {
+      updateSceneNotes("list");
+    }
   }
 
   function openDetail(orderId, { updateNotes = true } = {}) {
@@ -493,40 +741,45 @@
     state.galleryIndex = 0;
     updateDetail();
     elements.listPage.classList.remove("is-active");
+    elements.regularPage.classList.remove("is-active");
     elements.detailPage.classList.add("is-active");
     elements.detailScroll.scrollTop = 0;
     if (updateNotes) updateSceneNotes("detail");
   }
 
-  function updateDetail() {
-    const order = getCurrentOrder();
-    const detailGradePrices = [1, 0.92, 0.82, 0.7, 0.6, 0.5];
-    elements.detailModel.textContent = order.model;
-    elements.detailOrderId.textContent = order.id;
-    elements.detailImei.textContent = order.imei;
-    elements.detailExpectedPrice.textContent = formatMoney(order.expected);
-    elements.buyerPriceExcellent.textContent = formatMoney(Math.round(order.expected * detailGradePrices[0]));
-    elements.buyerPriceSmall.textContent = formatMoney(Math.round(order.expected * detailGradePrices[1]));
-    elements.buyerPriceLarge.textContent = formatMoney(Math.round(order.expected * detailGradePrices[2]));
-    elements.buyerPriceExterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[3]));
-    elements.buyerPriceInterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[4]));
-    elements.flashPriceExcellent.textContent = formatMoney(Math.round(order.expected * detailGradePrices[0]));
-    elements.flashPriceSmall.textContent = formatMoney(Math.round(order.expected * detailGradePrices[1]));
-    elements.flashPriceExterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[3]));
-    elements.flashPriceInterior.textContent = formatMoney(Math.round(order.expected * detailGradePrices[4]));
-    elements.selectedGrade.textContent = order.grade;
-    elements.detailCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
+  function updateQuoteOrder(order) {
+    const gradePrices = [1, 0.92, 0.82, 0.7, 0.6, 0.5];
+    elements.buyerPriceExcellent.textContent = formatMoney(Math.round(order.expected * gradePrices[0]));
+    elements.buyerPriceSmall.textContent = formatMoney(Math.round(order.expected * gradePrices[1]));
+    elements.buyerPriceLarge.textContent = formatMoney(Math.round(order.expected * gradePrices[2]));
+    elements.buyerPriceExterior.textContent = formatMoney(Math.round(order.expected * gradePrices[3]));
+    elements.buyerPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePrices[4]));
+    elements.flashPriceExcellent.textContent = formatMoney(Math.round(order.expected * gradePrices[0]));
+    elements.flashPriceSmall.textContent = formatMoney(Math.round(order.expected * gradePrices[1]));
+    elements.flashPriceExterior.textContent = formatMoney(Math.round(order.expected * gradePrices[3]));
+    elements.flashPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePrices[4]));
     elements.quoteCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
     elements.quoteModel.textContent = `${order.model} · ${order.storage}`;
     elements.quoteCondition.textContent = `${order.region} · ${order.grade}`;
     elements.quoteOrderLabel.textContent = `订单 ${order.id}`;
     elements.pricingExpected.textContent = formatMoney(order.expected);
     elements.successPrice.textContent = formatMoney(order.expected);
-    elements.detailRegionGrade.textContent = `${order.region} · ${order.grade}`;
-    elements.detailTags.innerHTML = [order.storage, "国行"].map((tag) => `<span>${tag}</span>`).join("");
     $$(".buyer-grade-grid [data-buyer-grade]").forEach((item) => {
       item.classList.toggle("is-active", item.dataset.buyerGrade === order.grade);
     });
+  }
+
+  function updateDetail() {
+    const order = getCurrentOrder();
+    elements.detailModel.textContent = order.model;
+    elements.detailOrderId.textContent = order.id;
+    elements.detailImei.textContent = order.imei;
+    elements.detailExpectedPrice.textContent = formatMoney(order.expected);
+    elements.selectedGrade.textContent = order.grade;
+    elements.detailCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
+    elements.detailRegionGrade.textContent = `${order.region} · ${order.grade}`;
+    elements.detailTags.innerHTML = [order.storage, "国行"].map((tag) => `<span>${tag}</span>`).join("");
+    updateQuoteOrder(order);
     updateIssueSelection();
     elements.galleryImage.src = gallerySources[state.galleryIndex];
     $$(".photo-thumbs button").forEach((button, index) => {
@@ -620,14 +873,19 @@
     if (!preserveBackdrop) elements.backdrop.hidden = true;
   }
 
-  function openQuoteSheet() {
-    const order = getCurrentOrder();
+  function openQuoteSheet(orderOverride = null) {
+    const isRegularOrder = Boolean(orderOverride && regularOrders.some((order) => order.id === orderOverride.id));
+    const order = orderOverride || getCurrentOrder();
+    state.quoteSource = isRegularOrder ? "regular" : "ai";
+    state.activeQuoteOrderId = order.id;
+    updateQuoteOrder(order);
     state.quotePrice = order.expected;
     elements.quoteSheetContent.hidden = false;
     elements.quoteSuccess.hidden = true;
     elements.quoteInput.value = String(order.expected);
     elements.submitQuote.disabled = false;
     elements.submitQuote.textContent = "确认报价";
+    elements.finishSuccess.textContent = isRegularOrder ? "返回常规订单" : "返回订单列表";
     openSheet(elements.quoteSheet);
     updateSceneNotes("quote");
     setTimeout(() => elements.quoteInput.focus({ preventScroll: true }), 260);
@@ -648,7 +906,7 @@
       elements.quoteInput.focus();
       return;
     }
-    const order = getCurrentOrder();
+    const order = getActiveQuoteOrder();
     state.quotePrice = price;
     order.status = "quoted";
     order.scarcity = "";
@@ -658,6 +916,11 @@
   }
 
   function finishSuccess() {
+    if (state.quoteSource === "regular") {
+      showRegularOrders({ updateNotes: true });
+      showToast("常规订单报价已记录，可在已报价中查看");
+      return;
+    }
     showList({ updateNotes: true });
     if (state.status === "pending") {
       renderOrders({ announce: true });
@@ -690,6 +953,17 @@
       elements.detailCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
       elements.quoteCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
     }
+    regularOrders.forEach((order) => {
+      if (order.countdown > 0 && order.status !== "quoted") {
+        order.countdown = Math.max(0, order.countdown - 1);
+      }
+    });
+    $$("[data-regular-countdown]", elements.regularOrderList).forEach((element) => {
+      const seconds = Number(element.dataset.regularCountdown);
+      const [hours, minutes, remainder] = formatLongClock(seconds);
+      element.dataset.regularCountdown = String(Math.max(0, seconds - 1));
+      element.innerHTML = `<b>${hours}</b><i>:</i><b>${minutes}</b><i>:</i><b>${remainder}</b>`;
+    });
   }
 
   function bindEvents() {
@@ -705,22 +979,84 @@
         renderOrders({ announce: true });
       });
     });
+
+    $$("[data-regular-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (state.regularStatus === tab.dataset.regularTab) return;
+        state.regularStatus = tab.dataset.regularTab;
+        renderRegularOrders({ announce: true });
+      });
+    });
+
+    $$("[data-regular-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const filterName = button.dataset.regularFilter;
+        const stateKey = `regular${filterName[0].toUpperCase()}${filterName.slice(1)}`;
+        state[stateKey] = button.dataset.value;
+        renderRegularOrders();
+        const label = filterName === "category" ? "品类" : filterName === "brand" ? "品牌" : "来源";
+        showToast(`${label}筛选已更新，共 ${getVisibleRegularOrders().length} 单`);
+      });
+    });
+
+    elements.regularOrderList.addEventListener("click", (event) => {
+      const quoteButton = event.target.closest("[data-regular-quote]");
+      if (quoteButton) {
+        const order = regularOrders.find((item) => item.id === quoteButton.dataset.regularQuote);
+        if (order) openQuoteSheet(order);
+        return;
+      }
+      const followButton = event.target.closest("[data-regular-follow]");
+      if (!followButton) return;
+      const orderId = followButton.dataset.regularFollow;
+      if (state.regularFollowing.has(orderId)) {
+        state.regularFollowing.delete(orderId);
+        showToast("已取消关注");
+      } else {
+        state.regularFollowing.add(orderId);
+        showToast("已关注该订单");
+      }
+      renderRegularOrders();
+    });
+
+    $("#openRegularOrders").addEventListener("click", () => showRegularOrders());
+    $("#backToAiList").addEventListener("click", () => showList());
+    $("#orderReceiveToggle").addEventListener("change", (event) => {
+      showToast(event.target.checked ? "已开启订单接收" : "已暂停接收新订单");
+    });
+
+    $$("[data-regular-action]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const action = button.dataset.regularAction;
+        if (action === "refresh") {
+          button.classList.add("is-spinning");
+          button.disabled = true;
+          window.setTimeout(() => {
+            button.classList.remove("is-spinning");
+            button.disabled = false;
+            showToast("常规订单已刷新");
+          }, 650);
+          return;
+        }
+        showToast(action === "notice" ? "暂无新通知，订单变化会在这里提醒" : "报价数据为脱敏演示");
+      });
+    });
+
     $("#backToList").addEventListener("click", () => showList());
     $("#skipOrder").addEventListener("click", skipCurrentOrder);
-    $("#openQuote").addEventListener("click", openQuoteSheet);
+    $("#openQuote").addEventListener("click", () => openQuoteSheet());
     $("#submitQuote").addEventListener("click", submitQuote);
     $("#finishSuccess").addEventListener("click", finishSuccess);
 
     elements.backdrop.addEventListener("click", () => {
       closeSheets();
-      if (elements.detailPage.classList.contains("is-active")) updateSceneNotes("detail");
-      else updateSceneNotes("list");
+      updateActiveSceneNotes();
     });
 
     $$("[data-close-sheet]").forEach((button) => {
       button.addEventListener("click", () => {
         closeSheets();
-        if (elements.detailPage.classList.contains("is-active")) updateSceneNotes("detail");
+        updateActiveSceneNotes();
       });
     });
 
@@ -814,6 +1150,10 @@
           showList();
           return;
         }
+        if (scene === "regular") {
+          showRegularOrders();
+          return;
+        }
         if (!elements.detailPage.classList.contains("is-active")) openDetail(state.currentOrderId, { updateNotes: false });
         if (scene === "quote") {
           openQuoteSheet();
@@ -836,7 +1176,7 @@
         }
         if (!elements.quoteSheet.hidden) {
           closeSheets();
-          if (elements.detailPage.classList.contains("is-active")) updateSceneNotes("detail");
+          updateActiveSceneNotes();
         }
       }
     });
@@ -845,6 +1185,7 @@
   bindEvents();
   updateDetail();
   renderOrders();
+  renderRegularOrders();
   updateSceneNotes("list");
   window.setInterval(tickCountdowns, 1000);
 })();
