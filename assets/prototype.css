@@ -200,6 +200,18 @@ svg {
   color: #8b5a12;
 }
 
+.meta-pill.rules {
+  border-color: #c8dbf1;
+  background: #f2f7ff;
+  color: #1769e0;
+  text-decoration: none;
+}
+
+.meta-pill.rules:hover {
+  border-color: #9fc2e8;
+  background: #eaf3ff;
+}
+
 .review-help {
   margin-left: 6px;
   padding: 8px 12px;

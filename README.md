@@ -5,6 +5,7 @@
 ## 在线评审
 
 - 公网原型：https://hbicon.github.io/ai-assisted-quote-mobile-preview/
+- 公网产品规则：https://hbicon.github.io/ai-assisted-quote-mobile-preview/product-rules.html
 - 仓库地址：https://github.com/HBicon/ai-assisted-quote-mobile-preview
 - Pages 工作流：`.github/workflows/pages.yml`
 
@@ -33,7 +34,9 @@ python3 -m http.server 4173 --bind 127.0.0.1
 - `assets/prototype.js`：筛选、详情、照片、报价和成功状态交互。
 - `assets/*.svg`、`assets/order-photos/*.svg`：自绘脱敏手机及订单照片示意图，原型组合展示 20 张照片。
 - `concept-brief.md`：概念范围、假设与待确认事项。
-- `product-rules.md`：按现有 UI 交互整理的产品规则草案、验收规则和待确认事项。
+- `product-rules.md`：按现有 UI 交互整理的产品规则源文件。
+- `product-rules.html`：可公网评审的响应式产品规则文档，支持目录、复制链接和打印/PDF。
+- `assets/rules.css`、`assets/rules.js`：产品规则文档样式、目录和阅读交互。
 - `preview-list.jpg`：待报价列表与“常规订单”悬浮入口预览。
 - `preview-detail.jpg`：合并后的订单详情与 5 列 3 行照片墙预览。
 - `preview-regular-orders.jpg`：常规订单页预览。
