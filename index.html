@@ -369,7 +369,7 @@
                       </div>
                       <div class="analysis-price">
                         <small>预出价</small>
-                        <strong id="detailExpectedPrice">¥100</strong>
+                        <strong id="detailExpectedPrice" aria-live="polite">¥100</strong>
                       </div>
                     </div>
 
@@ -388,10 +388,20 @@
                     </div>
 
                     <div class="analysis-block">
-                      <div class="analysis-title"><strong>命中减扣项</strong><span>AI 自动识别</span></div>
-                      <div class="deduction-tags">
-                        <span class="is-hit"><svg><use href="#i-ai"></use></svg>屏幕轻微划痕</span>
-                        <span class="is-hit"><svg><use href="#i-ai"></use></svg>电池健康度 ≤ 80%</span>
+                      <div class="analysis-title"><strong>命中减扣项</strong><span>点击可取消计入项</span></div>
+                      <div class="deduction-tags" id="hitDeductionGrid" aria-label="命中减扣项，可人工取消">
+                        <button class="is-hit is-active" type="button" data-hit-id="screen-scratch" data-deduction-amount="30" aria-pressed="true">
+                          <svg aria-hidden="true"><use href="#i-ai"></use></svg>
+                          <span class="deduction-label">屏幕轻微划痕</span>
+                          <em>−¥30</em>
+                          <small class="source-badge is-ai">AI</small>
+                        </button>
+                        <button class="is-hit is-active" type="button" data-hit-id="battery-health" data-deduction-amount="20" aria-pressed="true">
+                          <svg aria-hidden="true"><use href="#i-ai"></use></svg>
+                          <span class="deduction-label">电池健康度 ≤ 80%</span>
+                          <em>−¥20</em>
+                          <small class="source-badge is-auto">自动检测</small>
+                        </button>
                         <span class="is-verified"><svg><use href="#i-check"></use></svg>背板无裂</span>
                         <span class="is-verified"><svg><use href="#i-check"></use></svg>摄像头正常</span>
                       </div>
@@ -400,14 +410,14 @@
                     <div class="analysis-block">
                       <div class="analysis-title"><strong>补充问题项</strong><span>点击修正，可多选</span></div>
                       <div class="issue-grid" id="issueGrid">
-                        <button type="button" data-deduction="0" aria-pressed="false">无</button>
-                        <button type="button" data-deduction="30" aria-pressed="false">边框磕碰</button>
-                        <button type="button" data-deduction="50" aria-pressed="false">电池异常</button>
-                        <button type="button" data-deduction="80" aria-pressed="false">屏幕老化</button>
-                        <button type="button" data-deduction="120" aria-pressed="false">后摄破损</button>
-                        <button type="button" data-deduction="150" aria-pressed="false">进水受潮</button>
-                        <button type="button" data-deduction="180" aria-pressed="false">后盖破裂</button>
-                        <button type="button" data-deduction="220" aria-pressed="false">屏幕破损</button>
+                        <button type="button" data-deduction="0" aria-pressed="false"><span class="issue-label">无</span></button>
+                        <button type="button" data-deduction="30" aria-pressed="false"><span class="issue-label">边框磕碰</span><small class="source-badge is-manual">手动修改</small></button>
+                        <button type="button" data-deduction="50" aria-pressed="false"><span class="issue-label">电池异常</span></button>
+                        <button type="button" data-deduction="80" aria-pressed="false"><span class="issue-label">屏幕老化</span><small class="source-badge is-manual">手动修改</small></button>
+                        <button type="button" data-deduction="120" aria-pressed="false"><span class="issue-label">后摄破损</span></button>
+                        <button type="button" data-deduction="150" aria-pressed="false"><span class="issue-label">进水受潮</span></button>
+                        <button type="button" data-deduction="180" aria-pressed="false"><span class="issue-label">后盖破裂</span></button>
+                        <button type="button" data-deduction="220" aria-pressed="false"><span class="issue-label">屏幕破损</span></button>
                       </div>
                       <p class="issue-selection-summary" id="issueSelectionSummary" aria-live="polite">尚未选择补充问题</p>
                     </div>

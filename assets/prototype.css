@@ -2607,36 +2607,116 @@ svg {
 }
 
 .deduction-tags {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.deduction-tags span {
+.deduction-tags > span,
+.deduction-tags > button {
   display: inline-flex;
+  min-width: 0;
   align-items: center;
   gap: 4px;
-  padding: 5px 7px;
+  padding: 6px 7px;
   border: 1px solid;
   border-radius: 6px;
   font-size: 8px;
 }
 
-.deduction-tags span.is-hit {
+.deduction-tags > button {
+  width: 100%;
+  text-align: left;
+}
+
+.deduction-tags > button.is-hit {
+  display: grid;
+  min-height: 46px;
+  align-items: center;
+  column-gap: 4px;
+  row-gap: 2px;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon label amount"
+    "icon badge badge";
+}
+
+.deduction-tags > .is-hit,
+.deduction-tags > button.is-hit {
   border-color: #efdbb8;
   background: #fff8ec;
   color: #9f6416;
 }
 
-.deduction-tags span.is-verified {
+.deduction-tags > .is-verified {
   border-color: #cfe5dc;
   background: #f0f9f5;
   color: #26775c;
 }
 
+.deduction-tags > button.is-cancelled {
+  border-color: #dce3e7;
+  background: #f7f9fa;
+  color: #8b969e;
+}
+
+.deduction-tags > button.is-cancelled .deduction-label {
+  text-decoration: line-through;
+}
+
 .deduction-tags svg {
   width: 9px;
   height: 9px;
+  grid-area: icon;
+}
+
+.deduction-label {
+  min-width: 0;
+  overflow: hidden;
+  grid-area: label;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deduction-tags em {
+  grid-area: amount;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.source-badge {
+  display: inline-flex;
+  min-height: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 6px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.deduction-tags .source-badge {
+  grid-area: badge;
+  justify-self: end;
+}
+
+.source-badge.is-ai {
+  background: #ece9ff;
+  color: #6555d5;
+}
+
+.source-badge.is-auto {
+  background: #e7f5ef;
+  color: #26805f;
+}
+
+.source-badge.is-manual {
+  background: #e9f2ff;
+  color: #176fcf;
 }
 
 .issue-grid {
@@ -2646,15 +2726,33 @@ svg {
 }
 
 .issue-grid button {
+  position: relative;
   min-width: 0;
-  min-height: 30px;
-  padding: 4px;
+  min-height: 34px;
+  padding: 4px 5px;
   border: 1px solid #e0e6ea;
   border-radius: 6px;
   background: #fafbfb;
   color: #63717b;
   font-size: 8px;
   line-height: 1.25;
+}
+
+.issue-grid button .issue-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.issue-grid button .source-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+
+.issue-grid button:has(.source-badge) {
+  padding-top: 17px;
 }
 
 .issue-grid button.is-active {

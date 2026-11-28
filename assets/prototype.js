@@ -215,6 +215,17 @@
     }
   ];
 
+  const gradePriceFactors = {
+    "靓机": 1,
+    "小花": 0.92,
+    "大花": 0.82,
+    "外爆": 0.7,
+    "内爆": 0.6,
+    "其他": 0.5
+  };
+
+  const defaultHitDeductionIds = ["screen-scratch", "battery-health"];
+
   const state = {
     status: "pending",
     regularStatus: "pending",
@@ -234,6 +245,8 @@
     quoteSource: "ai",
     activeQuoteOrderId: orders[0].id,
     issueSelections: {},
+    hitSelections: {},
+    gradeSelections: {},
     skippedOrderIds: [],
     activeScene: "list"
   };
@@ -311,10 +324,10 @@
       points: [
         "订单照片提供 8 张缩略图，每行 4 张平铺并标注图片名称，超出自动换行。",
         "点击大图支持左右切换、按钮缩放与双指缩放。",
-        "AI 成色、命中减扣和补充问题项分层展示。",
+        "成色、命中减扣和补充问题项实时联动预出价，命中项可人工取消。",
         "详情页聚焦订单核验，底部报价入口始终可触达。"
       ],
-      interaction: "左右滑动照片或缩略图切换；点击主图查看可缩放大图。补充问题项支持多选，底部可跳过本单或立即报价。"
+      interaction: "切换照片、成色或问题项时预出价实时更新；补充问题支持多选，底部可跳过本单或立即报价。"
     },
     quote: {
       index: "03",
@@ -824,24 +837,25 @@
   }
 
   function updateQuoteOrder(order) {
-    const gradePrices = [1, 0.92, 0.82, 0.7, 0.6, 0.5];
-    elements.buyerPriceExcellent.textContent = formatMoney(Math.round(order.expected * gradePrices[0]));
-    elements.buyerPriceSmall.textContent = formatMoney(Math.round(order.expected * gradePrices[1]));
-    elements.buyerPriceLarge.textContent = formatMoney(Math.round(order.expected * gradePrices[2]));
-    elements.buyerPriceExterior.textContent = formatMoney(Math.round(order.expected * gradePrices[3]));
-    elements.buyerPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePrices[4]));
-    elements.flashPriceExcellent.textContent = formatMoney(Math.round(order.expected * gradePrices[0]));
-    elements.flashPriceSmall.textContent = formatMoney(Math.round(order.expected * gradePrices[1]));
-    elements.flashPriceExterior.textContent = formatMoney(Math.round(order.expected * gradePrices[3]));
-    elements.flashPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePrices[4]));
+    const selectedGrade = getSelectedGrade(order);
+    const effectivePrice = getEffectivePrePrice(order);
+    elements.buyerPriceExcellent.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["靓机"]));
+    elements.buyerPriceSmall.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["小花"]));
+    elements.buyerPriceLarge.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["大花"]));
+    elements.buyerPriceExterior.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["外爆"]));
+    elements.buyerPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["内爆"]));
+    elements.flashPriceExcellent.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["靓机"]));
+    elements.flashPriceSmall.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["小花"]));
+    elements.flashPriceExterior.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["外爆"]));
+    elements.flashPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["内爆"]));
     elements.quoteCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
     elements.quoteModel.textContent = `${order.model} · ${order.storage}`;
-    elements.quoteCondition.textContent = `${order.city} ${order.grade}`;
+    elements.quoteCondition.textContent = `${order.city} ${selectedGrade}`;
     elements.quoteOrderLabel.textContent = `订单 ${order.id}`;
-    elements.pricingExpected.textContent = formatMoney(order.expected);
-    elements.successPrice.textContent = formatMoney(order.expected);
+    elements.pricingExpected.textContent = formatMoney(effectivePrice);
+    elements.successPrice.textContent = formatMoney(effectivePrice);
     $$(".buyer-grade-grid [data-buyer-grade]").forEach((item) => {
-      item.classList.toggle("is-active", item.dataset.buyerGrade === order.grade);
+      item.classList.toggle("is-active", item.dataset.buyerGrade === selectedGrade);
     });
   }
 
@@ -850,14 +864,54 @@
     elements.detailModel.textContent = order.model;
     elements.detailOrderId.textContent = order.id;
     elements.detailImei.textContent = order.imei;
-    elements.detailExpectedPrice.textContent = formatMoney(order.expected);
     elements.detailCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
-    elements.detailRegionGrade.textContent = `${order.city} ${order.grade}`;
     elements.detailTags.innerHTML = [order.storage, order.version].map((tag) => `<span>${tag}</span>`).join("");
-    updateQuoteOrder(order);
+    updateHitDeductionSelection();
     updateIssueSelection();
+    setSelected($$(".condition-selector button"), (button) => button.textContent.trim() === getSelectedGrade(order));
+    updateDynamicPricing(order);
     syncPhotoSelection({ animate: false });
-    setSelected($$(".condition-selector button"), (button) => button.textContent.trim() === order.grade);
+  }
+
+  function getSelectedGrade(order) {
+    return state.gradeSelections[order.id] || order.grade;
+  }
+
+  function getActiveHitDeductionIds(order) {
+    if (Object.prototype.hasOwnProperty.call(state.hitSelections, order.id)) {
+      return state.hitSelections[order.id];
+    }
+    return [...defaultHitDeductionIds];
+  }
+
+  function getHitDeductionTotal(order, deductionIds = getActiveHitDeductionIds(order)) {
+    return $$("#hitDeductionGrid [data-hit-id]")
+      .filter((button) => deductionIds.includes(button.dataset.hitId))
+      .reduce((total, button) => total + Number(button.dataset.deductionAmount || 0), 0);
+  }
+
+  function getIssueDeductionTotal(order) {
+    const selected = state.issueSelections[order.id] || [];
+    return selected.reduce((total, deduction) => total + Number(deduction || 0), 0);
+  }
+
+  function getEffectivePrePrice(order) {
+    if (!orders.includes(order)) return order.expected;
+    const selectedGrade = getSelectedGrade(order);
+    const originalFactor = gradePriceFactors[order.grade] || 1;
+    const selectedFactor = gradePriceFactors[selectedGrade] || 1;
+    const defaultDeductionTotal = getHitDeductionTotal(order, defaultHitDeductionIds);
+    const excellentBase = (order.expected + defaultDeductionTotal) / originalFactor;
+    const activeDeductionTotal = getHitDeductionTotal(order) + getIssueDeductionTotal(order);
+    return Math.max(0, Math.round(excellentBase * selectedFactor - activeDeductionTotal));
+  }
+
+  function updateDynamicPricing(order) {
+    const effectivePrice = getEffectivePrePrice(order);
+    elements.detailExpectedPrice.textContent = formatMoney(effectivePrice);
+    elements.detailRegionGrade.textContent = `${order.city} ${getSelectedGrade(order)}`;
+    updateQuoteOrder(order);
+    return effectivePrice;
   }
 
   function syncPhotoSelection({ animate = true } = {}) {
@@ -968,6 +1022,36 @@
     return () => didSwipe;
   }
 
+  function updateHitDeductionSelection() {
+    const order = getCurrentOrder();
+    const selected = getActiveHitDeductionIds(order);
+    $$("#hitDeductionGrid [data-hit-id]").forEach((button) => {
+      const isActive = selected.includes(button.dataset.hitId);
+      const label = $(".deduction-label", button).textContent.trim();
+      const amount = Number(button.dataset.deductionAmount || 0);
+      button.classList.toggle("is-active", isActive);
+      button.classList.toggle("is-cancelled", !isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+      button.setAttribute(
+        "aria-label",
+        `${label}，扣减 ${amount} 元，${isActive ? "已计入，点击取消" : "已取消，点击恢复"}`
+      );
+    });
+  }
+
+  function toggleHitDeduction(button) {
+    const order = getCurrentOrder();
+    const selected = new Set(getActiveHitDeductionIds(order));
+    const hitId = button.dataset.hitId;
+    if (selected.has(hitId)) selected.delete(hitId);
+    else selected.add(hitId);
+    state.hitSelections[order.id] = Array.from(selected);
+    updateHitDeductionSelection();
+    const price = updateDynamicPricing(order);
+    const label = $(".deduction-label", button).textContent.trim();
+    showToast(`${label}${selected.has(hitId) ? "已恢复计入" : "已取消计入"}，预出价 ${formatMoney(price)}`);
+  }
+
   function updateIssueSelection() {
     const order = getCurrentOrder();
     const selected = state.issueSelections[order.id] || [];
@@ -981,7 +1065,7 @@
     const selectedIssues = buttons
       .filter((button) => selected.includes(Number(button.dataset.deduction)))
       .map((button) => ({
-        label: button.textContent.trim(),
+        label: $(".issue-label", button).textContent.trim(),
         deduction: Number(button.dataset.deduction)
       }));
     if (!selectedIssues.length) {
@@ -1015,14 +1099,15 @@
 
     state.issueSelections[order.id] = Array.from(selected);
     updateIssueSelection();
+    const price = updateDynamicPricing(order);
     const selections = state.issueSelections[order.id];
     if (!selections.length) {
-      showToast("已取消补充问题项");
+      showToast(`已取消补充问题项，预出价 ${formatMoney(price)}`);
     } else if (selections.length === 1 && selections[0] === 0) {
-      showToast("已标记为无补充问题");
+      showToast(`已标记为无补充问题，预出价 ${formatMoney(price)}`);
     } else {
       const total = selections.reduce((sum, value) => sum + value, 0);
-      showToast(`已选 ${selections.length} 项，演示扣减合计 ${formatMoney(total)}`);
+      showToast(`已选 ${selections.length} 项，扣减 ${formatMoney(total)}，预出价 ${formatMoney(price)}`);
     }
   }
 
@@ -1056,13 +1141,14 @@
   function openQuoteSheet(orderOverride = null) {
     const isRegularOrder = Boolean(orderOverride && regularOrders.some((order) => order.id === orderOverride.id));
     const order = orderOverride || getCurrentOrder();
+    const effectivePrice = getEffectivePrePrice(order);
     state.quoteSource = isRegularOrder ? "regular" : "ai";
     state.activeQuoteOrderId = order.id;
     updateQuoteOrder(order);
-    state.quotePrice = order.expected;
+    state.quotePrice = effectivePrice;
     elements.quoteSheetContent.hidden = false;
     elements.quoteSuccess.hidden = true;
-    elements.quoteInput.value = String(order.expected);
+    elements.quoteInput.value = String(effectivePrice);
     elements.submitQuote.disabled = false;
     elements.submitQuote.textContent = "确认报价";
     elements.finishSuccess.textContent = isRegularOrder ? "返回常规订单" : "返回订单列表";
@@ -1373,9 +1459,17 @@
 
     $$(".condition-selector button").forEach((button) => {
       button.addEventListener("click", () => {
+        const order = getCurrentOrder();
+        const grade = button.textContent.trim();
+        state.gradeSelections[order.id] = grade;
         setSelected($$(".condition-selector button"), (item) => item === button);
-        showToast(`已记录人工修正：${button.textContent.trim()}`);
+        const price = updateDynamicPricing(order);
+        showToast(`成色已调整为${grade}，预出价 ${formatMoney(price)}`);
       });
+    });
+
+    $$("#hitDeductionGrid [data-hit-id]").forEach((button) => {
+      button.addEventListener("click", () => toggleHitDeduction(button));
     });
 
     $$("#issueGrid button").forEach((button) => {
