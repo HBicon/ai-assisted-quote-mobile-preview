@@ -1057,8 +1057,7 @@
       elements.issueSelectionSummary.textContent = "已标记为无补充问题";
       return;
     }
-    const total = selectedIssues.reduce((sum, issue) => sum + issue.deduction, 0);
-    elements.issueSelectionSummary.textContent = `已选 ${selectedIssues.length} 项 · 演示扣减合计 ${formatMoney(total)}`;
+    elements.issueSelectionSummary.textContent = `已选 ${selectedIssues.length} 项`;
   }
 
   function toggleIssue(button) {
@@ -1087,8 +1086,7 @@
     } else if (selections.length === 1 && selections[0] === 0) {
       showToast(`已标记为无补充问题，预出价 ${formatMoney(price)}`);
     } else {
-      const total = selections.reduce((sum, value) => sum + value, 0);
-      showToast(`已选 ${selections.length} 项，扣减 ${formatMoney(total)}，预出价 ${formatMoney(price)}`);
+      showToast(`已选 ${selections.length} 项，预出价 ${formatMoney(price)}`);
     }
   }
 

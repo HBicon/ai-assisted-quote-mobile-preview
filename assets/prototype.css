@@ -2513,6 +2513,7 @@ svg {
 .deduction-tags {
   display: grid;
   gap: 6px;
+  padding-top: 4px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -2534,15 +2535,12 @@ svg {
 }
 
 .deduction-tags > button.is-hit {
-  display: grid;
-  min-height: 46px;
+  display: flex;
+  min-height: 32px;
   align-items: center;
-  column-gap: 4px;
-  row-gap: 2px;
-  grid-template-columns: 12px minmax(0, 1fr) auto;
-  grid-template-areas:
-    "icon label amount"
-    "icon badge badge";
+  gap: 4px;
+  padding-top: 7px;
+  padding-bottom: 7px;
 }
 
 .deduction-tags > .is-hit,
@@ -2569,24 +2567,16 @@ svg {
 }
 
 .deduction-tags svg {
+  flex: 0 0 auto;
   width: 9px;
   height: 9px;
-  grid-area: icon;
 }
 
 .deduction-label {
   min-width: 0;
+  flex: 1 1 auto;
   overflow: hidden;
-  grid-area: label;
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.deduction-tags em {
-  grid-area: amount;
-  font-size: 7px;
-  font-style: normal;
-  font-weight: 750;
   white-space: nowrap;
 }
 
@@ -2604,8 +2594,17 @@ svg {
 }
 
 .deduction-tags .source-badge {
-  grid-area: badge;
-  justify-self: end;
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  right: 5px;
+  min-height: 13px;
+  padding: 1px 4px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.deduction-tags > button {
+  position: relative;
 }
 
 .source-badge.is-ai {
@@ -2651,12 +2650,16 @@ svg {
 
 .issue-grid button .source-badge {
   position: absolute;
-  top: 3px;
-  right: 3px;
+  z-index: 1;
+  top: -6px;
+  right: 4px;
+  min-height: 13px;
+  padding: 1px 4px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
 }
 
 .issue-grid button:has(.source-badge) {
-  padding-top: 17px;
+  padding-top: 4px;
 }
 
 .issue-grid button.is-active {
