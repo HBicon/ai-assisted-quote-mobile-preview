@@ -5,7 +5,8 @@
       model: "iPhone 17e",
       brand: "苹果",
       storage: "256GB",
-      region: "海南",
+      city: "深圳",
+      version: "国行",
       grade: "靓机",
       expected: 100,
       countdown: 110,
@@ -22,7 +23,8 @@
       model: "iPhone XS",
       brand: "苹果",
       storage: "256GB",
-      region: "国行",
+      city: "深圳",
+      version: "国行",
       grade: "小花",
       expected: 780,
       countdown: 286,
@@ -39,7 +41,8 @@
       model: "vivo X Fold3 Pro",
       brand: "vivo",
       storage: "512GB",
-      region: "国行",
+      city: "广州",
+      version: "国行",
       grade: "大花",
       expected: 1200,
       countdown: 520,
@@ -56,7 +59,8 @@
       model: "Mate 60 Pro",
       brand: "华为",
       storage: "512GB",
-      region: "国行",
+      city: "北京",
+      version: "国行",
       grade: "靓机",
       expected: 1290,
       countdown: 345,
@@ -73,7 +77,8 @@
       model: "Xiaomi 15",
       brand: "小米",
       storage: "256GB",
-      region: "国行",
+      city: "杭州",
+      version: "国行",
       grade: "小花",
       expected: 1500,
       countdown: 0,
@@ -90,7 +95,8 @@
       model: "Pura 70 Pro",
       brand: "华为",
       storage: "256GB",
-      region: "国行",
+      city: "成都",
+      version: "国行",
       grade: "小花",
       expected: 900,
       countdown: 598,
@@ -111,7 +117,8 @@
       brand: "OPPO",
       category: "手机",
       storage: "6G+128G",
-      region: "国行",
+      city: "深圳",
+      version: "国行",
       grade: "小花",
       expected: 320,
       countdown: 6 * 60 + 58,
@@ -127,7 +134,8 @@
       brand: "其他",
       category: "其他",
       storage: "8G+256G",
-      region: "国行",
+      city: "广州",
+      version: "国行",
       grade: "小花",
       expected: 460,
       countdown: 9 * 60 + 42,
@@ -143,7 +151,8 @@
       brand: "vivo",
       category: "手机",
       storage: "4G+64G",
-      region: "国行",
+      city: "佛山",
+      version: "国行",
       grade: "大花",
       expected: 180,
       countdown: 9 * 60 + 34,
@@ -159,7 +168,8 @@
       brand: "荣耀",
       category: "手机",
       storage: "12G+256G",
-      region: "国行",
+      city: "上海",
+      version: "国行",
       grade: "靓机",
       expected: 2180,
       countdown: 15 * 60 + 20,
@@ -175,7 +185,8 @@
       brand: "苹果",
       category: "手机",
       storage: "128G",
-      region: "国行",
+      city: "北京",
+      version: "国行",
       grade: "小花",
       expected: 1960,
       countdown: 0,
@@ -191,7 +202,8 @@
       brand: "小米",
       category: "手机",
       storage: "12G+256G",
-      region: "国行",
+      city: "东莞",
+      version: "国行",
       grade: "靓机",
       expected: 1420,
       countdown: 14 * 60 + 6,
@@ -331,7 +343,6 @@
     flashPriceExterior: $("#flashPriceExterior"),
     flashPriceInterior: $("#flashPriceInterior"),
     detailRegionGrade: $("#detailRegionGrade"),
-    selectedGrade: $("#selectedGrade"),
     detailTags: $("#detailTags"),
     issueSelectionSummary: $("#issueSelectionSummary"),
     detailCountdown: $("#detailCountdown"),
@@ -539,7 +550,7 @@
           <div class="order-card-info">
             <div class="order-spec">
               <span>${order.storage}</span>
-              <span>${order.region}</span>
+              <span>${order.city}</span>
               <span class="grade">${order.grade}</span>
             </div>
             <div class="order-price-row">
@@ -760,7 +771,7 @@
     elements.flashPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePrices[4]));
     elements.quoteCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
     elements.quoteModel.textContent = `${order.model} · ${order.storage}`;
-    elements.quoteCondition.textContent = `${order.region} · ${order.grade}`;
+    elements.quoteCondition.textContent = `${order.city} ${order.grade}`;
     elements.quoteOrderLabel.textContent = `订单 ${order.id}`;
     elements.pricingExpected.textContent = formatMoney(order.expected);
     elements.successPrice.textContent = formatMoney(order.expected);
@@ -775,10 +786,9 @@
     elements.detailOrderId.textContent = order.id;
     elements.detailImei.textContent = order.imei;
     elements.detailExpectedPrice.textContent = formatMoney(order.expected);
-    elements.selectedGrade.textContent = order.grade;
     elements.detailCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
-    elements.detailRegionGrade.textContent = `${order.region} · ${order.grade}`;
-    elements.detailTags.innerHTML = [order.storage, "国行"].map((tag) => `<span>${tag}</span>`).join("");
+    elements.detailRegionGrade.textContent = `${order.city} ${order.grade}`;
+    elements.detailTags.innerHTML = [order.storage, order.version].map((tag) => `<span>${tag}</span>`).join("");
     updateQuoteOrder(order);
     updateIssueSelection();
     elements.galleryImage.src = gallerySources[state.galleryIndex];
