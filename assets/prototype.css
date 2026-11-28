@@ -2052,6 +2052,13 @@ svg {
   color: #fff;
 }
 
+.regular-quote-button:disabled {
+  background: #d8dadc;
+  box-shadow: none;
+  color: #8c9296;
+  cursor: not-allowed;
+}
+
 .regular-follow-button {
   border: 1px solid #e2ddd7;
   background: #fff;
@@ -2786,16 +2793,17 @@ svg {
 .flash-grade-grid {
   display: grid;
   gap: 6px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .flash-grade-grid span {
   display: grid;
+  min-width: 0;
   min-height: 54px;
   place-content: center;
   justify-items: center;
   gap: 4px;
-  padding: 9px 8px;
+  padding: 9px 4px;
   border: 1px solid #e5e9ec;
   border-radius: 8px;
   background: #fbfcfc;
@@ -2807,7 +2815,8 @@ svg {
 }
 
 .flash-grade-grid b {
-  font-size: 13px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .detail-bottom-space {

@@ -104,7 +104,7 @@
       version: "国行",
       grade: "小花",
       expected: 900,
-      countdown: 598,
+      countdown: 0,
       submitted: "今天 09:36",
       status: "unquoted",
       source: "门店提交",
@@ -500,7 +500,7 @@
       version: "国行",
       grade: "靓机",
       expected: 1420,
-      countdown: 14 * 60 + 6,
+      countdown: 0,
       source: "闲鱼",
       status: "unquoted",
       image: "assets/phone-angle.svg",
@@ -586,9 +586,10 @@
     list: {
       index: "01",
       title: "待报价列表",
-      summary: "默认展示 18 个待报价订单，先看时效、图片数量与预出价，再用低成本筛选缩小范围。",
+      summary: "默认展示 18 个待报价订单；首次进入详情后订单转为报价中，截标前均可继续处理。",
       points: [
         "顶部按待报价、报价中、已报价和未报价切换订单状态。",
+        "待报价表示尚未查看；进入详情或跳过本单后进入报价中。",
         "高级筛选保留品牌、AI 成色和价格段，数量角标随组合条件更新。",
         "待报价列表展示 18 个订单卡片，每单图片数量在 8–20 张之间稳定随机分布。",
         "订单卡片显示机型、配置、成色、图片数量、预出价和紧迫性。",
@@ -612,10 +613,10 @@
     quote: {
       index: "03",
       title: "提交报价",
-      summary: "报价面板先展示买家价格，再衔接闪回有品价格、金额输入和微调操作，让价格比较集中发生在提交前。",
+      summary: "报价面板先展示买家价格，再衔接同档五级的闪回有品价格、正整数金额输入和微调操作。",
       points: [
         "买家价格并列展示五档成色价格，并高亮当前成色。",
-        "闪回有品价格并列展示靓机、小花、外爆和内爆。",
+        "闪回有品价格固定展示靓机、小花、大花、外爆和内爆五档。",
         "数字键盘与 ±10 / ±50 快捷调整并存。"
       ],
       interaction: "输入或快捷调整金额后确认报价；成功状态提供结果等待反馈。"
@@ -623,7 +624,7 @@
     regular: {
       index: "04",
       title: "常规订单",
-      summary: "承接门店、闲鱼、推荐等多来源常规订单，通过报价黄历、状态筛选和一眼可读的倒计时辅助快速扫单。",
+      summary: "作为全量订单入口，承接门店、闲鱼、推荐等多来源订单，通过报价黄历、状态筛选和倒计时辅助快速扫单。",
       points: [
         "报价黄历提示适宜报价时段，降低无效报价。",
         "状态、品类、品牌和来源筛选集中在订单列表上方。",
@@ -682,6 +683,7 @@
     buyerPriceInterior: $("#buyerPriceInterior"),
     flashPriceExcellent: $("#flashPriceExcellent"),
     flashPriceSmall: $("#flashPriceSmall"),
+    flashPriceLarge: $("#flashPriceLarge"),
     flashPriceExterior: $("#flashPriceExterior"),
     flashPriceInterior: $("#flashPriceInterior"),
     detailRegionGrade: $("#detailRegionGrade"),
@@ -738,6 +740,26 @@
     }[status] || "待报价";
   }
 
+  function markOrderAsQuoting(order) {
+    if (!order || order.status === "quoted" || order.status === "unquoted") return false;
+    if (order.countdown <= 0) {
+      order.status = "unquoted";
+      return true;
+    }
+    if (order.status === "pending") {
+      order.status = "quoting";
+      return true;
+    }
+    return false;
+  }
+
+  function isOrderQuoteable(order) {
+    return Boolean(order)
+      && order.countdown > 0
+      && order.status !== "quoted"
+      && order.status !== "unquoted";
+  }
+
   function matchesRegularOrder(order, { facetName = null, facetValue = null } = {}) {
     const matches = (name, currentValue) => currentValue === "all" || order[name] === currentValue;
     return order.status === state.regularStatus
@@ -755,7 +777,13 @@
   function regularOrderCardTemplate(order) {
     const [hours, minutes, seconds] = formatLongClock(order.countdown);
     const isFollowed = state.regularFollowing.has(order.id);
-    const quoteLabel = order.status === "quoted" ? "查看报价" : "立即报价";
+    const quoteLabel = {
+      pending: "立即报价",
+      quoting: "继续报价",
+      quoted: "查看报价",
+      unquoted: "已结束"
+    }[order.status] || "立即报价";
+    const quoteDisabled = order.status === "unquoted" || (order.countdown <= 0 && order.status !== "quoted");
     const tags = [
       order.grade ? `<span>${order.grade}</span>` : "",
       order.scarcity ? `<span class="scarcity">${order.scarcity}</span>` : ""
@@ -786,7 +814,7 @@
         </div>
         <div class="regular-order-actions">
           <button class="regular-follow-button${isFollowed ? " is-active" : ""}" type="button" data-regular-follow="${order.id}" aria-pressed="${isFollowed}">${isFollowed ? "已关注" : "关注"}</button>
-          <button class="regular-quote-button" type="button" data-regular-quote="${order.id}">${quoteLabel}</button>
+          <button class="regular-quote-button" type="button" data-regular-quote="${order.id}"${quoteDisabled ? " disabled" : ""}>${quoteLabel}</button>
         </div>
       </article>
     `;
@@ -1102,6 +1130,7 @@
   function openDetail(orderId, { updateNotes = true } = {}) {
     const order = orders.find((item) => item.id === orderId);
     if (!order) return;
+    if (markOrderAsQuoting(order)) updateStatusTabs();
     state.currentOrderId = order.id;
     state.galleryIndex = 0;
     updateDetail();
@@ -1122,6 +1151,7 @@
     elements.buyerPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["内爆"]));
     elements.flashPriceExcellent.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["靓机"]));
     elements.flashPriceSmall.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["小花"]));
+    elements.flashPriceLarge.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["大花"]));
     elements.flashPriceExterior.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["外爆"]));
     elements.flashPriceInterior.textContent = formatMoney(Math.round(order.expected * gradePriceFactors["内爆"]));
     elements.quoteCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
@@ -1146,6 +1176,7 @@
     updateIssueSelection();
     setSelected($$(".condition-selector button"), (button) => button.textContent.trim() === getSelectedGrade(order));
     updateDynamicPricing(order);
+    updateQuoteAvailability(order);
     renderPhotoThumbs(order);
     syncPhotoSelection();
   }
@@ -1189,6 +1220,17 @@
     elements.detailRegionGrade.textContent = `${order.city} ${getSelectedGrade(order)}`;
     updateQuoteOrder(order);
     return effectivePrice;
+  }
+
+  function updateQuoteAvailability(order) {
+    const button = $("#openQuote");
+    const quoteable = isOrderQuoteable(order);
+    const label = order.status === "quoted" ? "已报价" : quoteable ? "立即报价" : "报价已结束";
+    button.disabled = !quoteable;
+    button.innerHTML = label === "立即报价"
+      ? `${label} <svg><use href="#i-arrow-right"></use></svg>`
+      : label;
+    button.setAttribute("aria-disabled", String(!quoteable));
   }
 
   function getActivePhotoItems(order = getCurrentOrder()) {
@@ -1405,6 +1447,7 @@
 
   function skipCurrentOrder() {
     const current = getCurrentOrder();
+    if (markOrderAsQuoting(current)) updateStatusTabs();
     if (!state.skippedOrderIds.includes(current.id)) state.skippedOrderIds.push(current.id);
     const nextOrder = getVisibleOrders().find((order) => (
       order.id !== current.id && !state.skippedOrderIds.includes(order.id)
@@ -1433,6 +1476,17 @@
   function openQuoteSheet(orderOverride = null) {
     const isRegularOrder = Boolean(orderOverride && regularOrders.some((order) => order.id === orderOverride.id));
     const order = orderOverride || getCurrentOrder();
+    if (order.status === "quoted") {
+      showToast("该订单已报价，可在已报价中查看");
+      return;
+    }
+    if (!isOrderQuoteable(order)) {
+      showToast("报价已结束，无法继续提交");
+      return;
+    }
+    const statusChanged = markOrderAsQuoting(order);
+    if (statusChanged && isRegularOrder) renderRegularOrders();
+    if (statusChanged && !isRegularOrder) updateStatusTabs();
     const effectivePrice = getEffectivePrePrice(order);
     state.quoteSource = isRegularOrder ? "regular" : "ai";
     state.activeQuoteOrderId = order.id;
@@ -1454,20 +1508,25 @@
     const next = Math.max(0, current + Number(adjustment));
     elements.quoteInput.value = String(next);
     state.quotePrice = next;
-    elements.submitQuote.disabled = next <= 0;
+    elements.submitQuote.disabled = !Number.isInteger(next) || next <= 0;
   }
 
   function submitQuote() {
     const price = Number(elements.quoteInput.value);
-    if (!price || price <= 0) {
-      showToast("请先输入有效报价金额");
+    if (!Number.isInteger(price) || price <= 0) {
+      showToast("请输入大于 0 的整数报价");
       elements.quoteInput.focus();
       return;
     }
     const order = getActiveQuoteOrder();
+    if (!isOrderQuoteable(order)) {
+      showToast("报价已结束，无法提交");
+      return;
+    }
     state.quotePrice = price;
     order.status = "quoted";
     order.scarcity = "";
+    updateStatusTabs();
     elements.quoteSheetContent.hidden = true;
     elements.quoteSuccess.hidden = false;
     elements.successPrice.textContent = formatMoney(price);
@@ -1475,16 +1534,14 @@
 
   function finishSuccess() {
     if (state.quoteSource === "regular") {
+      state.regularStatus = "quoted";
       showRegularOrders({ updateNotes: true });
       showToast("常规订单报价已记录，可在已报价中查看");
       return;
     }
+    state.status = "quoted";
     showList({ updateNotes: true });
-    if (state.status === "pending") {
-      renderOrders({ announce: true });
-    } else {
-      showToast("报价已记录，可在已报价中查看");
-    }
+    showToast("报价已记录，订单状态已更新为已报价");
   }
 
   let toastTimer;
@@ -1496,11 +1553,21 @@
   }
 
   function tickCountdowns() {
+    let orderStatusChanged = false;
+    let regularStatusChanged = false;
     orders.forEach((order) => {
-      if (order.countdown > 0 && order.status !== "quoted") {
+      if (order.countdown > 0 && ["pending", "quoting"].includes(order.status)) {
         order.countdown = Math.max(0, order.countdown - 1);
       }
+      if (order.countdown === 0 && order.status === "quoting") {
+        order.status = "unquoted";
+        orderStatusChanged = true;
+      }
     });
+    if (orderStatusChanged) {
+      updateStatusTabs();
+      if (elements.listPage.classList.contains("is-active")) renderOrders();
+    }
     const pending = orders.filter((order) => order.status === "pending");
     const earliest = pending.length ? Math.min(...pending.map((order) => order.countdown)) : 0;
     if (elements.sideCountdown) {
@@ -1510,12 +1577,20 @@
       const order = getCurrentOrder();
       elements.detailCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
       elements.quoteCountdown.textContent = order.countdown > 0 ? formatClock(order.countdown) : "已结束";
+      updateQuoteAvailability(order);
     }
     regularOrders.forEach((order) => {
-      if (order.countdown > 0 && order.status !== "quoted") {
+      if (order.countdown > 0 && ["pending", "quoting"].includes(order.status)) {
         order.countdown = Math.max(0, order.countdown - 1);
       }
+      if (order.countdown === 0 && order.status === "quoting") {
+        order.status = "unquoted";
+        regularStatusChanged = true;
+      }
     });
+    if (regularStatusChanged && elements.regularPage.classList.contains("is-active")) {
+      renderRegularOrders();
+    }
     $$("[data-regular-countdown]", elements.regularOrderList).forEach((element) => {
       const seconds = Number(element.dataset.regularCountdown);
       const [hours, minutes, remainder] = formatLongClock(seconds);
@@ -1649,7 +1724,11 @@
     elements.photoThumbs.addEventListener("click", (event) => {
       const button = event.target.closest("[data-photo-index]");
       if (!button) return;
-      selectPhoto(Number(button.dataset.photoIndex));
+      const clickedIndex = Number(button.dataset.photoIndex);
+      const activePhotos = getActivePhotoItems();
+      const isOverflowEntry = clickedIndex === PHOTO_THUMB_LIMIT - 1
+        && activePhotos.length > PHOTO_THUMB_LIMIT;
+      selectPhoto(isOverflowEntry ? PHOTO_THUMB_LIMIT : clickedIndex);
       openPhotoViewerDetail();
     });
 
@@ -1758,7 +1837,7 @@
 
     elements.quoteInput.addEventListener("input", () => {
       state.quotePrice = Number(elements.quoteInput.value);
-      elements.submitQuote.disabled = !state.quotePrice || state.quotePrice <= 0;
+      elements.submitQuote.disabled = !Number.isInteger(state.quotePrice) || state.quotePrice <= 0;
     });
 
     $$(".quick-adjust button").forEach((button) => {

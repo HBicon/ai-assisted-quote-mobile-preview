@@ -476,6 +476,7 @@
                       <div class="flash-grade-grid">
                         <span><b id="flashPriceExcellent">¥100</b><small>靓机</small></span>
                         <span><b id="flashPriceSmall">¥92</b><small>小花</small></span>
+                        <span><b id="flashPriceLarge">¥82</b><small>大花</small></span>
                         <span><b id="flashPriceExterior">¥70</b><small>外爆</small></span>
                         <span><b id="flashPriceInterior">¥60</b><small>内爆</small></span>
                       </div>
@@ -483,7 +484,7 @@
 
                     <label class="price-input-panel">
                       <span><small>你的报价</small><b>参考预出价 <i id="pricingExpected">¥100</i></b></span>
-                      <span class="price-input-wrap"><i>¥</i><input id="quoteInput" type="number" inputmode="decimal" min="0" step="1" placeholder="请输入报价金额"></span>
+                      <span class="price-input-wrap"><i>¥</i><input id="quoteInput" type="number" inputmode="numeric" min="1" step="1" placeholder="请输入整数报价"></span>
                     </label>
                     <div class="quick-adjust" aria-label="快速调整报价">
                       <button type="button" data-adjust="-50">−50</button>
@@ -501,10 +502,10 @@
                 <div class="quote-success" id="quoteSuccess" hidden>
                   <span class="success-icon"><svg><use href="#i-check"></use></svg></span>
                   <p>报价已提交</p>
-                  <h2>等待订单结果</h2>
+                  <h2>已报价</h2>
                   <span class="success-price" id="successPrice">¥100</span>
-                  <p class="success-copy">订单进入竞价中，结果更新后会通过消息通知你。</p>
-                  <button class="primary-action" id="finishSuccess" type="button">返回订单列表</button>
+                  <p class="success-copy">报价已记录，订单已进入已报价列表。</p>
+                  <button class="primary-action" id="finishSuccess" type="button">查看已报价订单</button>
                 </div>
               </section>
 
