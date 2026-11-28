@@ -2271,13 +2271,39 @@ svg {
   margin-top: 10px;
   border-radius: 12px;
   background: #edf1ef;
+  touch-action: pan-y;
 }
 
-.photo-stage > img {
+.photo-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.photo-open img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
   transition: opacity 0.18s ease;
+}
+
+.photo-caption {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: rgba(17, 27, 33, 0.58);
+  color: white;
+  font-size: 8px;
+  font-weight: 650;
+  backdrop-filter: blur(7px);
 }
 
 .photo-arrow {
@@ -2311,6 +2337,7 @@ svg {
 
 .photo-check {
   position: absolute;
+  z-index: 2;
   bottom: 8px;
   left: 50%;
   display: inline-flex;
@@ -2334,29 +2361,60 @@ svg {
 }
 
 .photo-thumbs {
-  display: grid;
+  display: flex;
   gap: 7px;
   margin-top: 8px;
-  grid-template-columns: repeat(4, 1fr);
+  overflow-x: auto;
+  padding: 1px 1px 4px;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 1px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.photo-thumbs::-webkit-scrollbar {
+  display: none;
 }
 
 .photo-thumbs button {
+  position: relative;
+  width: 66px;
   height: 50px;
+  flex: 0 0 66px;
   overflow: hidden;
   padding: 0;
   border: 2px solid transparent;
   border-radius: 8px;
   background: #edf1ef;
+  scroll-snap-align: center;
 }
 
 .photo-thumbs button.is-active {
   border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(22, 117, 232, 0.1);
 }
 
 .photo-thumbs img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.photo-gesture-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 1px 0;
+  color: #8a969e;
+  font-size: 8px;
+}
+
+.photo-gesture-help span + span::before {
+  margin-right: 10px;
+  color: #c1c9ce;
+  content: "·";
 }
 
 .order-info-card {
@@ -2772,6 +2830,234 @@ svg {
 .quote-action-bar button svg {
   width: 14px;
   height: 14px;
+}
+
+/* Photo viewer */
+
+.photo-viewer {
+  position: absolute;
+  z-index: 70;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0b1115;
+  color: white;
+  animation: viewer-in 0.22s ease both;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.photo-viewer-header {
+  display: grid;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) 14px 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 17, 21, 0.94);
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  backdrop-filter: blur(16px);
+}
+
+.photo-viewer-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: white;
+}
+
+.photo-viewer-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.photo-viewer-header > div {
+  min-width: 0;
+}
+
+.photo-viewer-header small {
+  display: block;
+  margin-bottom: 1px;
+  color: #8f9ba3;
+  font-size: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-viewer-header h2 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.photo-viewer-caption {
+  max-width: 104px;
+  overflow: hidden;
+  color: #aeb8be;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-viewer-stage {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(55, 68, 76, 0.28), transparent 58%),
+    #080d10;
+  touch-action: none;
+  user-select: none;
+}
+
+.photo-viewer-canvas {
+  position: absolute;
+  inset: 44px 42px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.photo-viewer-canvas img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.16s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.photo-viewer-stage.is-pinching .photo-viewer-canvas img {
+  transition: none;
+}
+
+.viewer-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  transform: translateY(-50%);
+  backdrop-filter: blur(8px);
+}
+
+.viewer-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.viewer-prev {
+  left: 10px;
+}
+
+.viewer-next {
+  right: 10px;
+}
+
+.photo-viewer-tip {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #a8b2b8;
+  font-size: 8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+.photo-viewer-footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px calc(12px + var(--safe-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 17, 21, 0.97);
+}
+
+.viewer-position {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.viewer-position strong {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewer-position span {
+  color: #8f9ba3;
+  font-size: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer-zoom-controls {
+  display: flex;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.viewer-zoom-controls button {
+  display: grid;
+  width: 36px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+}
+
+.viewer-zoom-controls button + button {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.viewer-zoom-controls button:disabled {
+  opacity: 0.36;
+}
+
+.viewer-zoom-controls .viewer-zoom-value {
+  width: 46px;
+  color: #c9d0d4;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Sheets */

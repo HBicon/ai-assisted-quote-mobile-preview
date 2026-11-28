@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">订单手机右侧按键</title>
+  <desc id="desc">手机右侧电源键与金属边框的放大脱敏示意图</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7ebe8"/>
+      <stop offset="1" stop-color="#d1dad5"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#46545a"/>
+      <stop offset=".35" stop-color="#010507"/>
+      <stop offset=".8" stop-color="#87949a"/>
+      <stop offset="1" stop-color="#dce1e2"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-15%" width="170%" height="145%">
+      <feDropShadow dx="-12" dy="20" stdDeviation="20" flood-color="#34443e" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="30" fill="url(#bg)"/>
+  <ellipse cx="320" cy="365" rx="246" ry="35" fill="#bccbc5" opacity=".65"/>
+  <g transform="rotate(6 316 206)" filter="url(#shadow)">
+    <rect x="172" y="16" width="278" height="388" rx="53" fill="#101718"/>
+    <rect x="423" y="17" width="38" height="388" rx="17" fill="url(#metal)"/>
+    <rect x="184" y="29" width="242" height="361" rx="43" fill="#e2e8e7"/>
+    <rect x="203" y="60" width="203" height="300" rx="30" fill="#f8f9f9"/>
+    <rect x="431" y="112" width="11" height="87" rx="5.5" fill="#263337"/>
+    <path d="M434 130h7M434 160h7M434 190h7" stroke="#aeb8bb" stroke-width="2" stroke-linecap="round"/>
+    <rect x="188" y="85" width="33" height="194" rx="16" fill="#1b2427" opacity=".28"/>
+    <rect x="208" y="96" width="191" height="51" rx="14" fill="#e8eeee"/>
+    <rect x="225" y="113" width="75" height="7" rx="3.5" fill="#6e7c7f"/>
+  </g>
+  <circle cx="96" cy="102" r="35" fill="#ffffff" opacity=".54"/>
+  <path d="M73 301c18-20 40-21 72-4" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".42"/>
+</svg>

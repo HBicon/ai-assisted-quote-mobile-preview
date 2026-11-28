@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">订单手机左侧边框</title>
+  <desc id="desc">手机左侧金属边框和按键的放大脱敏示意图</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7ecee"/>
+      <stop offset="1" stop-color="#cdd7db"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#758086"/>
+      <stop offset=".3" stop-color="#d9dfe1"/>
+      <stop offset=".58" stop-color="#89949a"/>
+      <stop offset="1" stop-color="#4e5a60"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-15%" width="170%" height="140%">
+      <feDropShadow dx="12" dy="18" stdDeviation="18" flood-color="#2f434b" flood-opacity=".27"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="30" fill="url(#bg)"/>
+  <path d="M0 72h640M0 350h640" stroke="#ffffff" stroke-opacity=".28"/>
+  <g transform="rotate(-7 330 210)" filter="url(#shadow)">
+    <rect x="189" y="13" width="263" height="394" rx="52" fill="#11191c"/>
+    <rect x="180" y="12" width="37" height="396" rx="18" fill="url(#metal)"/>
+    <rect x="200" y="18" width="250" height="383" rx="42" fill="#202a2e"/>
+    <rect x="211" y="28" width="229" height="363" rx="35" fill="#aeb8bc"/>
+    <rect x="221" y="39" width="209" height="341" rx="28" fill="#f4f7f7"/>
+    <rect x="176" y="104" width="10" height="50" rx="5" fill="#68747a"/>
+    <rect x="176" y="177" width="10" height="71" rx="5" fill="#68747a"/>
+    <rect x="176" y="260" width="10" height="51" rx="5" fill="#68747a"/>
+    <path d="M187 135h15M187 215h15M187 284h15" stroke="#eef2f3" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+    <rect x="380" y="88" width="43" height="217" rx="22" fill="#161e22" opacity=".38"/>
+  </g>
+  <g fill="#ffffff" opacity=".62">
+    <circle cx="75" cy="85" r="20"/>
+    <circle cx="92" cy="343" r="9"/>
+  </g>
+  <path d="M500 107c38-14 74 8 89 49" fill="none" stroke="#ffffff" stroke-width="2" opacity=".5"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">订单手机底部接口</title>
+  <desc id="desc">手机底部充电接口、扬声器孔和螺丝的放大脱敏示意图</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5e9e8"/>
+      <stop offset="1" stop-color="#cbd5d3"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e999d"/>
+      <stop offset=".38" stop-color="#e4e8e9"/>
+      <stop offset=".7" stop-color="#a6b0b3"/>
+      <stop offset="1" stop-color="#69757a"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-30%" width="150%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#334443" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="30" fill="url(#bg)"/>
+  <path d="M0 96c116 24 198-17 311 5 95 19 197 12 329-6" fill="none" stroke="#ffffff" stroke-width="2" opacity=".45"/>
+  <g transform="translate(90 106) rotate(-4 230 104)" filter="url(#shadow)">
+    <rect x="0" y="0" width="460" height="215" rx="38" fill="#141c20"/>
+    <rect x="0" y="0" width="460" height="30" rx="15" fill="url(#metal)"/>
+    <rect x="16" y="30" width="428" height="172" rx="27" fill="#dce2e1"/>
+    <g fill="#9da9a8">
+      <circle cx="128" cy="30" r="5"/><circle cx="143" cy="30" r="5"/><circle cx="158" cy="30" r="5"/>
+      <circle cx="173" cy="30" r="5"/><circle cx="188" cy="30" r="5"/><circle cx="203" cy="30" r="5"/>
+      <circle cx="255" cy="30" r="5"/><circle cx="270" cy="30" r="5"/><circle cx="285" cy="30" r="5"/>
+      <circle cx="300" cy="30" r="5"/><circle cx="315" cy="30" r="5"/><circle cx="330" cy="30" r="5"/>
+    </g>
+    <rect x="217" y="17" width="74" height="26" rx="13" fill="#242c2f"/>
+    <rect x="227" y="23" width="54" height="14" rx="7" fill="#0d1214"/>
+    <path d="M36 30v14M424 30v14" stroke="#7f8a8d" stroke-width="2"/>
+    <circle cx="36" cy="61" r="6" fill="none" stroke="#818d8f" stroke-width="2"/>
+    <circle cx="424" cy="61" r="6" fill="none" stroke="#818d8f" stroke-width="2"/>
+    <rect x="36" y="176" width="388" height="2" rx="1" fill="#bcc6c5"/>
+  </g>
+  <g fill="#ffffff" opacity=".52">
+    <circle cx="552" cy="90" r="25"/>
+    <circle cx="66" cy="326" r="12"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">订单手机顶部边框</title>
+  <desc id="desc">手机顶部金属边框、听筒和天线条的放大脱敏示意图</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8ede9"/>
+      <stop offset="1" stop-color="#d2dad4"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#687579"/>
+      <stop offset=".35" stop-color="#e5e9e9"/>
+      <stop offset=".72" stop-color="#a0aaad"/>
+      <stop offset="1" stop-color="#566268"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-35%" width="155%" height="185%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#35453e" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="30" fill="url(#bg)"/>
+  <path d="M0 322c101-20 192 8 291 2 106-7 210-32 349 2v94H0z" fill="#c5d1c9"/>
+  <g transform="translate(85 111) rotate(5 235 104)" filter="url(#shadow)">
+    <rect x="0" y="0" width="470" height="208" rx="37" fill="#11191b"/>
+    <rect x="0" y="0" width="470" height="30" rx="15" fill="url(#metal)"/>
+    <rect x="13" y="30" width="444" height="166" rx="27" fill="#dfe5e3"/>
+    <rect x="205" y="8" width="60" height="7" rx="3.5" fill="#303b3e"/>
+    <circle cx="235" cy="52" r="5" fill="#677477"/>
+    <g fill="none" stroke="#8b9798" stroke-width="2">
+      <circle cx="56" cy="15" r="4"/>
+      <circle cx="414" cy="15" r="4"/>
+      <path d="M127 8v12M343 8v12"/>
+    </g>
+    <path d="M34 88h402" stroke="#aeb8b6" stroke-width="2" stroke-linecap="round"/>
+    <path d="M40 122h390" stroke="#c8d0ce" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="27" y="155" width="416" height="19" rx="9" fill="#171f22" opacity=".12"/>
+  </g>
+  <circle cx="539" cy="83" r="38" fill="#ffffff" opacity=".54"/>
+  <path d="M80 275c23-16 49-7 64 14" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".42"/>
+</svg>

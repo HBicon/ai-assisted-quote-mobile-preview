@@ -228,6 +228,8 @@
     currentOrderId: orders[0].id,
     openFilter: null,
     galleryIndex: 0,
+    galleryFadeTimer: null,
+    suppressPhotoOpen: false,
     quotePrice: 100,
     quoteSource: "ai",
     activeQuoteOrderId: orders[0].id,
@@ -236,12 +238,58 @@
     activeScene: "list"
   };
 
-  const gallerySources = [
-    "assets/phone-detail.svg",
-    "assets/phone-front.svg",
-    "assets/phone-angle.svg",
-    "assets/phone-stack.svg"
+  const photoItems = [
+    {
+      src: "assets/order-photos/01-front.svg",
+      caption: "正面屏幕",
+      alt: "脱敏订单手机正面屏幕照片"
+    },
+    {
+      src: "assets/order-photos/02-left-frame.svg",
+      caption: "左侧边框",
+      alt: "脱敏订单手机左侧边框细节照片"
+    },
+    {
+      src: "assets/order-photos/03-right-frame.svg",
+      caption: "右侧按键",
+      alt: "脱敏订单手机右侧按键细节照片"
+    },
+    {
+      src: "assets/order-photos/04-back-camera.svg",
+      caption: "背面相机",
+      alt: "脱敏订单手机背面相机照片"
+    },
+    {
+      src: "assets/order-photos/05-screen-detail.svg",
+      caption: "屏幕细节",
+      alt: "脱敏订单手机屏幕细节照片"
+    },
+    {
+      src: "assets/order-photos/06-ports.svg",
+      caption: "底部接口",
+      alt: "脱敏订单手机底部接口细节照片"
+    },
+    {
+      src: "assets/order-photos/07-top-frame.svg",
+      caption: "顶部边框",
+      alt: "脱敏订单手机顶部边框细节照片"
+    },
+    {
+      src: "assets/order-photos/08-accessories.svg",
+      caption: "包装配件",
+      alt: "脱敏订单手机包装与配件照片"
+    }
   ];
+
+  const viewerState = {
+    scale: 1,
+    pointers: new Map(),
+    pinchStartDistance: 0,
+    pinchStartScale: 1,
+    pinching: false,
+    pinchGesture: false,
+    returnFocus: null
+  };
 
   const scenes = {
     list: {
@@ -259,13 +307,14 @@
     detail: {
       index: "02",
       title: "报价详情",
-      summary: "把桌面端分散的照片、订单信息和 AI 报告重排为纵向核验路径，价格判断集中到提交报价时完成。",
+      summary: "按订单信息、订单照片和 AI 成色识别组织核验路径，照片支持连续滑动、大图查看与局部放大。",
       points: [
-        "照片缩略图用于快速切换核验范围。",
+        "订单照片提供 8 张缩略图，可横向滑动并快速切换核验范围。",
+        "点击大图支持左右切换、按钮缩放与双指缩放。",
         "AI 成色、命中减扣和补充问题项分层展示。",
         "详情页聚焦订单核验，底部报价入口始终可触达。"
       ],
-      interaction: "可切换照片和成色；补充问题项支持多选修正，底部可跳过本单或立即报价。"
+      interaction: "左右滑动照片或缩略图切换；点击主图查看可缩放大图。补充问题项支持多选，底部可跳过本单或立即报价。"
     },
     quote: {
       index: "03",
@@ -352,7 +401,23 @@
     quoteOrderLabel: $("#quoteOrderLabel"),
     pricingExpected: $("#pricingExpected"),
     successPrice: $("#successPrice"),
+    photoCount: $("#photoCount"),
+    photoCaption: $("#photoCaption"),
+    photoStage: $("#photoStage"),
+    photoThumbs: $("#photoThumbs"),
+    openPhotoViewer: $("#openPhotoViewer"),
     galleryImage: $("#galleryImage"),
+    photoViewer: $("#photoViewer"),
+    photoViewerStage: $("#photoViewerStage"),
+    closePhotoViewer: $("#closePhotoViewer"),
+    viewerImage: $("#viewerImage"),
+    viewerCount: $("#photoViewerCount"),
+    viewerCaption: $("#photoViewerCaption"),
+    viewerPositionTitle: $("#viewerPositionTitle"),
+    viewerPositionText: $("#viewerPositionText"),
+    viewerZoomOut: $("#viewerZoomOut"),
+    viewerZoomReset: $("#viewerZoomReset"),
+    viewerZoomIn: $("#viewerZoomIn"),
     sideCountdown: $("#sideCountdown")
   };
 
@@ -791,11 +856,122 @@
     elements.detailTags.innerHTML = [order.storage, order.version].map((tag) => `<span>${tag}</span>`).join("");
     updateQuoteOrder(order);
     updateIssueSelection();
-    elements.galleryImage.src = gallerySources[state.galleryIndex];
-    $$(".photo-thumbs button").forEach((button, index) => {
-      button.classList.toggle("is-active", index === state.galleryIndex);
-    });
+    syncPhotoSelection({ animate: false, scrollThumb: false });
     setSelected($$(".condition-selector button"), (button) => button.textContent.trim() === order.grade);
+  }
+
+  function syncPhotoSelection({ animate = true, scrollThumb = true } = {}) {
+    const item = photoItems[state.galleryIndex];
+    const thumbnails = $$(".photo-thumbs button");
+    window.clearTimeout(state.galleryFadeTimer);
+
+    if (animate) {
+      elements.galleryImage.style.opacity = "0";
+      state.galleryFadeTimer = window.setTimeout(() => {
+        elements.galleryImage.src = item.src;
+        elements.galleryImage.style.opacity = "1";
+      }, 80);
+    } else {
+      elements.galleryImage.src = item.src;
+      elements.galleryImage.style.opacity = "1";
+    }
+
+    elements.photoCount.textContent = `${state.galleryIndex + 1} / ${photoItems.length}`;
+    elements.photoCaption.textContent = item.caption;
+    elements.openPhotoViewer.setAttribute("aria-label", `查看第 ${state.galleryIndex + 1} 张订单照片大图：${item.caption}`);
+
+    thumbnails.forEach((button, index) => {
+      const isActive = index === state.galleryIndex;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    if (scrollThumb && thumbnails[state.galleryIndex]) {
+      const button = thumbnails[state.galleryIndex];
+      const targetLeft = button.offsetLeft - (elements.photoThumbs.clientWidth - button.offsetWidth) / 2;
+      elements.photoThumbs.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+
+    if (!elements.photoViewer.hidden) syncPhotoViewer();
+  }
+
+  function selectPhoto(index, options = {}) {
+    state.galleryIndex = (index + photoItems.length) % photoItems.length;
+    syncPhotoSelection(options);
+  }
+
+  function syncPhotoViewer() {
+    const item = photoItems[state.galleryIndex];
+    elements.viewerImage.src = item.src;
+    elements.viewerImage.alt = item.alt;
+    elements.viewerCount.textContent = `${state.galleryIndex + 1} / ${photoItems.length}`;
+    elements.viewerCaption.textContent = item.caption;
+    elements.viewerPositionTitle.textContent = item.caption;
+    elements.viewerPositionText.textContent = `第 ${state.galleryIndex + 1} 张 / 共 ${photoItems.length} 张`;
+  }
+
+  function setViewerZoom(nextScale) {
+    viewerState.scale = Math.min(4, Math.max(1, Number(nextScale) || 1));
+    elements.viewerImage.style.transform = `scale(${viewerState.scale})`;
+    elements.viewerZoomReset.textContent = `${Math.round(viewerState.scale * 100)}%`;
+    elements.viewerZoomOut.disabled = viewerState.scale <= 1;
+    elements.viewerZoomIn.disabled = viewerState.scale >= 4;
+  }
+
+  function resetViewerZoom() {
+    setViewerZoom(1);
+  }
+
+  function openPhotoViewerDetail() {
+    viewerState.returnFocus = document.activeElement;
+    elements.photoViewer.hidden = false;
+    syncPhotoViewer();
+    resetViewerZoom();
+    elements.closePhotoViewer.focus();
+  }
+
+  function closePhotoViewerDetail() {
+    if (elements.photoViewer.hidden) return;
+    elements.photoViewer.hidden = true;
+    viewerState.pointers.clear();
+    viewerState.pinching = false;
+    resetViewerZoom();
+    if (viewerState.returnFocus instanceof HTMLElement) viewerState.returnFocus.focus();
+  }
+
+  function bindHorizontalSwipe(element, { onPrevious, onNext, canSwipe = () => true, ignore = () => false }) {
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let didSwipe = false;
+
+    element.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || ignore(event.target) || !canSwipe()) return;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      didSwipe = false;
+    });
+
+    element.addEventListener("pointerup", (event) => {
+      if (event.pointerId !== pointerId) return;
+      const deltaX = event.clientX - startX;
+      const deltaY = event.clientY - startY;
+      pointerId = null;
+      if (!canSwipe()) return;
+      if (Math.abs(deltaX) < 44 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return;
+
+      didSwipe = true;
+      if (deltaX < 0) onNext();
+      else onPrevious();
+    });
+
+    element.addEventListener("pointercancel", () => {
+      pointerId = null;
+      didSwipe = false;
+    });
+
+    return () => didSwipe;
   }
 
   function updateIssueSelection() {
@@ -1098,28 +1274,107 @@
       if (!elements.advancedFilters.contains(event.target)) closeFilterPopover();
     });
 
+    const didSwipeMainPhoto = bindHorizontalSwipe(elements.photoStage, {
+      onPrevious: () => {
+        selectPhoto(state.galleryIndex - 1);
+        showToast("已切换到上一张照片");
+      },
+      onNext: () => {
+        selectPhoto(state.galleryIndex + 1);
+        showToast("已切换到下一张照片");
+      },
+      ignore: (target) => Boolean(target.closest(".photo-arrow, .photo-check"))
+    });
+
     $$(".photo-thumbs button").forEach((button) => {
       button.addEventListener("click", () => {
-        state.galleryIndex = Number(button.dataset.photoIndex);
-        elements.galleryImage.style.opacity = "0";
-        window.setTimeout(() => {
-          elements.galleryImage.src = gallerySources[state.galleryIndex];
-          elements.galleryImage.style.opacity = "1";
-        }, 100);
-        $$(".photo-thumbs button").forEach((item) => item.classList.toggle("is-active", item === button));
+        selectPhoto(Number(button.dataset.photoIndex));
       });
     });
 
     $(".photo-prev").addEventListener("click", () => {
-      state.galleryIndex = (state.galleryIndex + gallerySources.length - 1) % gallerySources.length;
-      elements.galleryImage.src = gallerySources[state.galleryIndex];
-      $$(".photo-thumbs button").forEach((button, index) => button.classList.toggle("is-active", index === state.galleryIndex));
+      selectPhoto(state.galleryIndex - 1);
     });
 
     $(".photo-next").addEventListener("click", () => {
-      state.galleryIndex = (state.galleryIndex + 1) % gallerySources.length;
-      elements.galleryImage.src = gallerySources[state.galleryIndex];
-      $$(".photo-thumbs button").forEach((button, index) => button.classList.toggle("is-active", index === state.galleryIndex));
+      selectPhoto(state.galleryIndex + 1);
+    });
+
+    elements.openPhotoViewer.addEventListener("click", () => {
+      if (didSwipeMainPhoto()) return;
+      openPhotoViewerDetail();
+    });
+    elements.closePhotoViewer.addEventListener("click", closePhotoViewerDetail);
+
+    $(".viewer-prev").addEventListener("click", () => {
+      selectPhoto(state.galleryIndex - 1, { animate: false });
+      resetViewerZoom();
+    });
+
+    $(".viewer-next").addEventListener("click", () => {
+      selectPhoto(state.galleryIndex + 1, { animate: false });
+      resetViewerZoom();
+    });
+
+    elements.viewerZoomOut.addEventListener("click", () => setViewerZoom(viewerState.scale - 0.5));
+    elements.viewerZoomIn.addEventListener("click", () => setViewerZoom(viewerState.scale + 0.5));
+    elements.viewerZoomReset.addEventListener("click", resetViewerZoom);
+
+    const pointerDistance = () => {
+      const points = Array.from(viewerState.pointers.values());
+      if (points.length < 2) return 0;
+      return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+    };
+
+    elements.photoViewerStage.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("button")) return;
+      viewerState.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      elements.photoViewerStage.setPointerCapture?.(event.pointerId);
+      if (viewerState.pointers.size === 2) {
+        viewerState.pinching = true;
+        viewerState.pinchGesture = true;
+        viewerState.pinchStartDistance = pointerDistance();
+        viewerState.pinchStartScale = viewerState.scale;
+        elements.photoViewerStage.classList.add("is-pinching");
+      }
+    });
+
+    elements.photoViewerStage.addEventListener("pointermove", (event) => {
+      if (!viewerState.pointers.has(event.pointerId)) return;
+      viewerState.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (viewerState.pointers.size < 2 || !viewerState.pinchStartDistance) return;
+      event.preventDefault();
+      const ratio = pointerDistance() / viewerState.pinchStartDistance;
+      setViewerZoom(viewerState.pinchStartScale * ratio);
+    });
+
+    const endViewerPointer = (event) => {
+      viewerState.pointers.delete(event.pointerId);
+      if (viewerState.pointers.size < 2) {
+        viewerState.pinching = false;
+        elements.photoViewerStage.classList.remove("is-pinching");
+      }
+      if (!viewerState.pointers.size) {
+        window.setTimeout(() => {
+          viewerState.pinchGesture = false;
+        }, 0);
+      }
+    };
+
+    elements.photoViewerStage.addEventListener("pointerup", endViewerPointer);
+    elements.photoViewerStage.addEventListener("pointercancel", endViewerPointer);
+
+    bindHorizontalSwipe(elements.photoViewerStage, {
+      onPrevious: () => {
+        selectPhoto(state.galleryIndex - 1, { animate: false });
+        resetViewerZoom();
+      },
+      onNext: () => {
+        selectPhoto(state.galleryIndex + 1, { animate: false });
+        resetViewerZoom();
+      },
+      canSwipe: () => viewerState.scale <= 1.01 && !viewerState.pinching && !viewerState.pinchGesture,
+      ignore: (target) => Boolean(target.closest("button"))
     });
 
     $$(".condition-selector button").forEach((button) => {
@@ -1179,6 +1434,34 @@
     });
 
     document.addEventListener("keydown", (event) => {
+      if (!elements.photoViewer.hidden) {
+        if (event.key === "Escape") {
+          closePhotoViewerDetail();
+          return;
+        }
+        if (event.key === "ArrowLeft") {
+          selectPhoto(state.galleryIndex - 1, { animate: false });
+          resetViewerZoom();
+          return;
+        }
+        if (event.key === "ArrowRight") {
+          selectPhoto(state.galleryIndex + 1, { animate: false });
+          resetViewerZoom();
+          return;
+        }
+        if (event.key === "+" || event.key === "=") {
+          setViewerZoom(viewerState.scale + 0.5);
+          return;
+        }
+        if (event.key === "-") {
+          setViewerZoom(viewerState.scale - 0.5);
+          return;
+        }
+        if (event.key === "0") {
+          resetViewerZoom();
+          return;
+        }
+      }
       if (event.key === "Escape") {
         if (state.openFilter) {
           closeFilterPopover();

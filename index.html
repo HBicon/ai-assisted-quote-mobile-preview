@@ -334,24 +334,32 @@
                   <section class="photo-card" aria-labelledby="photo-heading">
                     <div class="section-heading">
                       <div><h2 id="photo-heading">订单照片</h2></div>
-                      <span>1 / 4</span>
+                      <span id="photoCount">1 / 8</span>
                     </div>
-                    <div class="photo-stage">
+                    <div class="photo-stage" id="photoStage">
                       <button class="photo-arrow photo-prev" type="button" aria-label="上一张照片">
                         <svg><use href="#i-arrow-left"></use></svg>
                       </button>
-                      <img id="galleryImage" src="assets/phone-detail.svg" alt="脱敏订单手机正面照片示意">
+                      <button class="photo-open" id="openPhotoViewer" type="button" aria-label="查看第 1 张订单照片大图">
+                        <img id="galleryImage" src="assets/order-photos/01-front.svg" alt="脱敏订单手机正面照片示意">
+                        <span class="photo-caption" id="photoCaption">正面屏幕</span>
+                      </button>
                       <button class="photo-arrow photo-next" type="button" aria-label="下一张照片">
                         <svg><use href="#i-arrow-right"></use></svg>
                       </button>
                       <div class="photo-check"><svg><use href="#i-check"></use></svg> 已识别屏幕与边框</div>
                     </div>
-                    <div class="photo-thumbs" role="group" aria-label="选择订单照片">
-                      <button class="is-active" type="button" data-photo-index="0" aria-label="查看正面照片"><img src="assets/phone-detail.svg" alt=""></button>
-                      <button type="button" data-photo-index="1" aria-label="查看边框照片"><img src="assets/phone-front.svg" alt=""></button>
-                      <button type="button" data-photo-index="2" aria-label="查看背面照片"><img src="assets/phone-angle.svg" alt=""></button>
-                      <button type="button" data-photo-index="3" aria-label="查看套装照片"><img src="assets/phone-stack.svg" alt=""></button>
+                    <div class="photo-thumbs" id="photoThumbs" role="group" aria-label="订单照片缩略图，可左右滑动">
+                      <button class="is-active" type="button" data-photo-index="0" aria-label="查看正面屏幕照片"><img src="assets/order-photos/01-front.svg" alt=""></button>
+                      <button type="button" data-photo-index="1" aria-label="查看左侧边框照片"><img src="assets/order-photos/02-left-frame.svg" alt=""></button>
+                      <button type="button" data-photo-index="2" aria-label="查看右侧按键照片"><img src="assets/order-photos/03-right-frame.svg" alt=""></button>
+                      <button type="button" data-photo-index="3" aria-label="查看背面相机照片"><img src="assets/order-photos/04-back-camera.svg" alt=""></button>
+                      <button type="button" data-photo-index="4" aria-label="查看屏幕细节照片"><img src="assets/order-photos/05-screen-detail.svg" alt=""></button>
+                      <button type="button" data-photo-index="5" aria-label="查看底部接口照片"><img src="assets/order-photos/06-ports.svg" alt=""></button>
+                      <button type="button" data-photo-index="6" aria-label="查看顶部边框照片"><img src="assets/order-photos/07-top-frame.svg" alt=""></button>
+                      <button type="button" data-photo-index="7" aria-label="查看包装配件照片"><img src="assets/order-photos/08-accessories.svg" alt=""></button>
                     </div>
+                    <p class="photo-gesture-help"><span>左右滑动切换</span><span>点击图片查看大图</span></p>
                   </section>
 
                   <section class="analysis-card" aria-labelledby="analysis-heading">
@@ -413,6 +421,41 @@
                   <button class="secondary-action" type="button" id="skipOrder">跳过本单</button>
                   <button class="primary-action" type="button" id="openQuote">立即报价 <svg><use href="#i-arrow-right"></use></svg></button>
                 </div>
+              </section>
+
+              <section class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-labelledby="photoViewerTitle" hidden>
+                <header class="photo-viewer-header">
+                  <button class="photo-viewer-close" id="closePhotoViewer" type="button" aria-label="关闭图片详情">
+                    <svg><use href="#i-close"></use></svg>
+                  </button>
+                  <div><small id="photoViewerCount">1 / 8</small><h2 id="photoViewerTitle">订单照片</h2></div>
+                  <span class="photo-viewer-caption" id="photoViewerCaption">正面屏幕</span>
+                </header>
+
+                <div class="photo-viewer-stage" id="photoViewerStage">
+                  <button class="viewer-arrow viewer-prev" type="button" aria-label="上一张照片">
+                    <svg><use href="#i-arrow-left"></use></svg>
+                  </button>
+                  <div class="photo-viewer-canvas">
+                    <img id="viewerImage" src="assets/order-photos/01-front.svg" alt="脱敏订单手机正面照片示意">
+                  </div>
+                  <button class="viewer-arrow viewer-next" type="button" aria-label="下一张照片">
+                    <svg><use href="#i-arrow-right"></use></svg>
+                  </button>
+                  <span class="photo-viewer-tip">左右滑动切换 · 双指缩放</span>
+                </div>
+
+                <footer class="photo-viewer-footer">
+                  <div class="viewer-position">
+                    <strong id="viewerPositionTitle">正面屏幕</strong>
+                    <span id="viewerPositionText">第 1 张 / 共 8 张</span>
+                  </div>
+                  <div class="viewer-zoom-controls" role="group" aria-label="图片缩放">
+                    <button id="viewerZoomOut" type="button" aria-label="缩小图片">−</button>
+                    <button class="viewer-zoom-value" id="viewerZoomReset" type="button" aria-label="恢复图片原始大小">100%</button>
+                    <button id="viewerZoomIn" type="button" aria-label="放大图片">+</button>
+                  </div>
+                </footer>
               </section>
 
               <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
