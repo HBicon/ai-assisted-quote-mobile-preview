@@ -309,7 +309,7 @@
       title: "报价详情",
       summary: "按订单信息、订单照片和 AI 成色识别组织核验路径，照片支持连续滑动、大图查看与局部放大。",
       points: [
-        "订单照片提供 8 张缩略图，可横向滑动并快速切换核验范围。",
+        "订单照片提供 8 张缩略图，每行 4 张平铺并标注图片名称，超出自动换行。",
         "点击大图支持左右切换、按钮缩放与双指缩放。",
         "AI 成色、命中减扣和补充问题项分层展示。",
         "详情页聚焦订单核验，底部报价入口始终可触达。"
@@ -856,11 +856,11 @@
     elements.detailTags.innerHTML = [order.storage, order.version].map((tag) => `<span>${tag}</span>`).join("");
     updateQuoteOrder(order);
     updateIssueSelection();
-    syncPhotoSelection({ animate: false, scrollThumb: false });
+    syncPhotoSelection({ animate: false });
     setSelected($$(".condition-selector button"), (button) => button.textContent.trim() === order.grade);
   }
 
-  function syncPhotoSelection({ animate = true, scrollThumb = true } = {}) {
+  function syncPhotoSelection({ animate = true } = {}) {
     const item = photoItems[state.galleryIndex];
     const thumbnails = $$(".photo-thumbs button");
     window.clearTimeout(state.galleryFadeTimer);
@@ -885,12 +885,6 @@
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
     });
-
-    if (scrollThumb && thumbnails[state.galleryIndex]) {
-      const button = thumbnails[state.galleryIndex];
-      const targetLeft = button.offsetLeft - (elements.photoThumbs.clientWidth - button.offsetWidth) / 2;
-      elements.photoThumbs.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-    }
 
     if (!elements.photoViewer.hidden) syncPhotoViewer();
   }

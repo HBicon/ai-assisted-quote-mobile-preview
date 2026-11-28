@@ -349,17 +349,16 @@
                       </button>
                       <div class="photo-check"><svg><use href="#i-check"></use></svg> 已识别屏幕与边框</div>
                     </div>
-                    <div class="photo-thumbs" id="photoThumbs" role="group" aria-label="订单照片缩略图，可左右滑动">
-                      <button class="is-active" type="button" data-photo-index="0" aria-label="查看正面屏幕照片"><img src="assets/order-photos/01-front.svg" alt=""></button>
-                      <button type="button" data-photo-index="1" aria-label="查看左侧边框照片"><img src="assets/order-photos/02-left-frame.svg" alt=""></button>
-                      <button type="button" data-photo-index="2" aria-label="查看右侧按键照片"><img src="assets/order-photos/03-right-frame.svg" alt=""></button>
-                      <button type="button" data-photo-index="3" aria-label="查看背面相机照片"><img src="assets/order-photos/04-back-camera.svg" alt=""></button>
-                      <button type="button" data-photo-index="4" aria-label="查看屏幕细节照片"><img src="assets/order-photos/05-screen-detail.svg" alt=""></button>
-                      <button type="button" data-photo-index="5" aria-label="查看底部接口照片"><img src="assets/order-photos/06-ports.svg" alt=""></button>
-                      <button type="button" data-photo-index="6" aria-label="查看顶部边框照片"><img src="assets/order-photos/07-top-frame.svg" alt=""></button>
-                      <button type="button" data-photo-index="7" aria-label="查看包装配件照片"><img src="assets/order-photos/08-accessories.svg" alt=""></button>
+                    <div class="photo-thumbs" id="photoThumbs" role="group" aria-label="订单照片缩略图">
+                      <button class="is-active" type="button" data-photo-index="0" aria-label="查看正面屏幕照片"><img src="assets/order-photos/01-front.svg" alt=""><span>正面屏幕</span></button>
+                      <button type="button" data-photo-index="1" aria-label="查看左侧边框照片"><img src="assets/order-photos/02-left-frame.svg" alt=""><span>左侧边框</span></button>
+                      <button type="button" data-photo-index="2" aria-label="查看右侧按键照片"><img src="assets/order-photos/03-right-frame.svg" alt=""><span>右侧按键</span></button>
+                      <button type="button" data-photo-index="3" aria-label="查看背面相机照片"><img src="assets/order-photos/04-back-camera.svg" alt=""><span>背面相机</span></button>
+                      <button type="button" data-photo-index="4" aria-label="查看屏幕细节照片"><img src="assets/order-photos/05-screen-detail.svg" alt=""><span>屏幕细节</span></button>
+                      <button type="button" data-photo-index="5" aria-label="查看底部接口照片"><img src="assets/order-photos/06-ports.svg" alt=""><span>底部接口</span></button>
+                      <button type="button" data-photo-index="6" aria-label="查看顶部边框照片"><img src="assets/order-photos/07-top-frame.svg" alt=""><span>顶部边框</span></button>
+                      <button type="button" data-photo-index="7" aria-label="查看包装配件照片"><img src="assets/order-photos/08-accessories.svg" alt=""><span>包装配件</span></button>
                     </div>
-                    <p class="photo-gesture-help"><span>左右滑动切换</span><span>点击图片查看大图</span></p>
                   </section>
 
                   <section class="analysis-card" aria-labelledby="analysis-heading">
@@ -381,6 +380,11 @@
                       <button type="button">外爆</button>
                       <button type="button">内爆</button>
                       <button type="button">其他</button>
+                    </div>
+
+                    <div class="analysis-footnote">
+                      <span>店员备注</span>
+                      <p>顾客称手机一直贴膜使用，电池近期提示维修。系统已按电池减扣项计算。</p>
                     </div>
 
                     <div class="analysis-block">
@@ -406,11 +410,6 @@
                         <button type="button" data-deduction="220" aria-pressed="false">屏幕破损</button>
                       </div>
                       <p class="issue-selection-summary" id="issueSelectionSummary" aria-live="polite">尚未选择补充问题</p>
-                    </div>
-
-                    <div class="analysis-footnote">
-                      <span>店员备注</span>
-                      <p>顾客称手机一直贴膜使用，电池近期提示维修。系统已按电池减扣项计算。</p>
                     </div>
                   </section>
 
