@@ -16,7 +16,8 @@
       category: "手机",
       image: "assets/phone-front.svg",
       imei: "490000000000001",
-      scarcity: "竞价稀缺"
+      scarcity: "竞价稀缺",
+      photoCount: 20
     },
     {
       id: "CB-2603-0181",
@@ -34,7 +35,8 @@
       category: "手机",
       image: "assets/phone-stack.svg",
       imei: "490000000000002",
-      scarcity: ""
+      scarcity: "",
+      photoCount: 11
     },
     {
       id: "CB-2603-0177",
@@ -52,7 +54,8 @@
       category: "手机",
       image: "assets/phone-angle.svg",
       imei: "490000000000003",
-      scarcity: ""
+      scarcity: "",
+      photoCount: 16
     },
     {
       id: "CB-2603-0164",
@@ -70,7 +73,8 @@
       category: "手机",
       image: "assets/phone-front.svg",
       imei: "490000000000004",
-      scarcity: ""
+      scarcity: "",
+      photoCount: 9
     },
     {
       id: "CB-2603-0146",
@@ -88,7 +92,8 @@
       category: "手机",
       image: "assets/phone-angle.svg",
       imei: "490000000000005",
-      scarcity: ""
+      scarcity: "",
+      photoCount: 14
     },
     {
       id: "CB-2603-0139",
@@ -106,9 +111,298 @@
       category: "手机",
       image: "assets/phone-stack.svg",
       imei: "490000000000006",
-      scarcity: ""
+      scarcity: "",
+      photoCount: 12
     }
   ];
+
+  orders.push(
+    {
+      id: "CB-2603-0160",
+      model: "iPhone 15 Pro",
+      brand: "苹果",
+      storage: "256GB",
+      city: "深圳",
+      version: "国行",
+      grade: "大花",
+      expected: 1150,
+      countdown: 720,
+      submitted: "31 分钟前",
+      status: "pending",
+      source: "门店提交",
+      category: "手机",
+      image: "assets/phone-angle.svg",
+      imei: "490000000000007",
+      scarcity: "",
+      photoCount: 8
+    },
+    {
+      id: "CB-2603-0155",
+      model: "Mate 60",
+      brand: "华为",
+      storage: "512GB",
+      city: "上海",
+      version: "国行",
+      grade: "大花",
+      expected: 1050,
+      countdown: 680,
+      submitted: "35 分钟前",
+      status: "pending",
+      source: "买家提交",
+      category: "手机",
+      image: "assets/phone-front.svg",
+      imei: "490000000000008",
+      scarcity: "",
+      photoCount: 18
+    },
+    {
+      id: "CB-2603-0151",
+      model: "Xiaomi 14",
+      brand: "小米",
+      storage: "512GB",
+      city: "杭州",
+      version: "国行",
+      grade: "靓机",
+      expected: 1390,
+      countdown: 830,
+      submitted: "41 分钟前",
+      status: "pending",
+      source: "门店提交",
+      category: "手机",
+      image: "assets/phone-stack.svg",
+      imei: "490000000000009",
+      scarcity: "",
+      photoCount: 13
+    },
+    {
+      id: "CB-2603-0148",
+      model: "Galaxy S24",
+      brand: "三星",
+      storage: "256GB",
+      city: "北京",
+      version: "国行",
+      grade: "小花",
+      expected: 980,
+      countdown: 420,
+      submitted: "47 分钟前",
+      status: "pending",
+      source: "买家提交",
+      category: "手机",
+      image: "assets/phone-detail.svg",
+      imei: "490000000000010",
+      scarcity: "",
+      photoCount: 10
+    },
+    {
+      id: "CB-2603-0142",
+      model: "Reno 12",
+      brand: "OPPO",
+      storage: "256GB",
+      city: "广州",
+      version: "国行",
+      grade: "大花",
+      expected: 720,
+      countdown: 560,
+      submitted: "53 分钟前",
+      status: "pending",
+      source: "门店提交",
+      category: "手机",
+      image: "assets/phone-angle.svg",
+      imei: "490000000000011",
+      scarcity: "",
+      photoCount: 19
+    },
+    {
+      id: "CB-2603-0137",
+      model: "vivo X100",
+      brand: "vivo",
+      storage: "512GB",
+      city: "成都",
+      version: "国行",
+      grade: "靓机",
+      expected: 1580,
+      countdown: 370,
+      submitted: "1 小时前",
+      status: "pending",
+      source: "买家提交",
+      category: "手机",
+      image: "assets/phone-stack.svg",
+      imei: "490000000000012",
+      scarcity: "",
+      photoCount: 15
+    },
+    {
+      id: "CB-2603-0131",
+      model: "Magic6 Pro",
+      brand: "荣耀",
+      storage: "512GB",
+      city: "南京",
+      version: "国行",
+      grade: "小花",
+      expected: 1120,
+      countdown: 910,
+      submitted: "1 小时前",
+      status: "pending",
+      source: "门店提交",
+      category: "手机",
+      image: "assets/phone-front.svg",
+      imei: "490000000000013",
+      scarcity: "",
+      photoCount: 9
+    },
+    {
+      id: "CB-2603-0128",
+      model: "OnePlus 12",
+      brand: "一加",
+      storage: "256GB",
+      city: "武汉",
+      version: "国行",
+      grade: "大花",
+      expected: 860,
+      countdown: 640,
+      submitted: "1 小时前",
+      status: "pending",
+      source: "买家提交",
+      category: "手机",
+      image: "assets/phone-angle.svg",
+      imei: "490000000000014",
+      scarcity: "",
+      photoCount: 17
+    },
+    {
+      id: "CB-2603-0123",
+      model: "Pixel 8",
+      brand: "谷歌",
+      storage: "128GB",
+      city: "深圳",
+      version: "海外版",
+      grade: "外爆",
+      expected: 520,
+      countdown: 700,
+      submitted: "1 小时前",
+      status: "pending",
+      source: "门店提交",
+      category: "手机",
+      image: "assets/phone-detail.svg",
+      imei: "490000000000015",
+      scarcity: "",
+      photoCount: 12
+    },
+    {
+      id: "CB-2603-0119",
+      model: "iPhone 14",
+      brand: "苹果",
+      storage: "128GB",
+      city: "广州",
+      version: "国行",
+      grade: "大花",
+      expected: 960,
+      countdown: 480,
+      submitted: "2 小时前",
+      status: "pending",
+      source: "买家提交",
+      category: "手机",
+      image: "assets/phone-front.svg",
+      imei: "490000000000016",
+      scarcity: "",
+      photoCount: 20
+    },
+    {
+      id: "CB-2603-0115",
+      model: "Mate X5",
+      brand: "华为",
+      storage: "512GB",
+      city: "北京",
+      version: "国行",
+      grade: "内爆",
+      expected: 2100,
+      countdown: 480,
+      submitted: "2 小时前",
+      status: "pending",
+      source: "门店提交",
+      category: "手机",
+      image: "assets/phone-angle.svg",
+      imei: "490000000000017",
+      scarcity: "",
+      photoCount: 8
+    },
+    {
+      id: "CB-2603-0110",
+      model: "MIX Fold",
+      brand: "小米",
+      storage: "512GB",
+      city: "上海",
+      version: "国行",
+      grade: "其他",
+      expected: 1400,
+      countdown: 330,
+      submitted: "2 小时前",
+      status: "pending",
+      source: "买家提交",
+      category: "手机",
+      image: "assets/phone-stack.svg",
+      imei: "490000000000018",
+      scarcity: "",
+      photoCount: 16
+    },
+    {
+      id: "CB-2603-0107",
+      model: "Galaxy Z Flip",
+      brand: "三星",
+      storage: "256GB",
+      city: "成都",
+      version: "国行",
+      grade: "大花",
+      expected: 1160,
+      countdown: 740,
+      submitted: "3 小时前",
+      status: "pending",
+      source: "门店提交",
+      category: "手机",
+      image: "assets/phone-angle.svg",
+      imei: "490000000000019",
+      scarcity: "",
+      photoCount: 11
+    },
+    {
+      id: "CB-2603-0102",
+      model: "Find X7",
+      brand: "OPPO",
+      storage: "512GB",
+      city: "杭州",
+      version: "国行",
+      grade: "靓机",
+      expected: 1650,
+      countdown: 850,
+      submitted: "3 小时前",
+      status: "pending",
+      source: "买家提交",
+      category: "手机",
+      image: "assets/phone-detail.svg",
+      imei: "490000000000020",
+      scarcity: "",
+      photoCount: 14
+    },
+    {
+      id: "CB-2603-0098",
+      model: "Honor V3",
+      brand: "荣耀",
+      storage: "512GB",
+      city: "南京",
+      version: "国行",
+      grade: "小花",
+      expected: 1380,
+      countdown: 390,
+      submitted: "3 小时前",
+      status: "pending",
+      source: "门店提交",
+      category: "手机",
+      image: "assets/phone-front.svg",
+      imei: "490000000000021",
+      scarcity: "",
+      photoCount: 18
+    }
+  );
 
   const regularOrders = [
     {
@@ -292,11 +586,12 @@
     list: {
       index: "01",
       title: "待报价列表",
-      summary: "先看时效与预出价，再用低成本筛选缩小范围。列表卡片同时承担摘要、倒计时和详情入口。",
+      summary: "默认展示 18 个待报价订单，先看时效、图片数量与预出价，再用低成本筛选缩小范围。",
       points: [
         "顶部按待报价、报价中、已报价和未报价切换订单状态。",
         "高级筛选保留品牌、AI 成色和价格段，数量角标随组合条件更新。",
-        "订单卡片显示机型、配置、成色、预出价和紧迫性。",
+        "待报价列表展示 18 个订单卡片，每单图片数量在 8–20 张之间稳定随机分布。",
+        "订单卡片显示机型、配置、成色、图片数量、预出价和紧迫性。",
         "底部导航移除，点击整张订单卡片进入报价详情。"
       ],
       interaction: "先切换报价状态，再按品牌、AI 成色或价格段筛选；四类条件可组合使用。"
@@ -597,7 +892,7 @@
       ? `<span class="order-scarcity">${order.scarcity}</span>`
       : "";
     return `
-      <article class="order-card${urgent ? " urgent" : ""}" role="button" tabindex="0" data-order-id="${order.id}" aria-label="${order.model} ${order.storage}，${order.grade}，预出价 ${formatMoney(order.expected)}，查看详情">
+      <article class="order-card${urgent ? " urgent" : ""}" role="button" tabindex="0" data-order-id="${order.id}" data-photo-count="${order.photoCount}" aria-label="${order.model} ${order.storage}，${order.grade}，共 ${order.photoCount} 张图片，预出价 ${formatMoney(order.expected)}，查看详情">
         <div class="order-card-head">
           <div class="order-model"><strong>${order.model}</strong></div>
           <span class="order-timer${urgent ? " urgent" : ""}">
@@ -605,7 +900,7 @@
           </span>
         </div>
         <div class="order-card-body">
-          <div class="order-thumb"><img src="${order.image}" alt=""><span>1 / 4</span></div>
+          <div class="order-thumb"><img src="${order.image}" alt=""><span aria-label="${order.photoCount} 张图片">1 / ${order.photoCount}</span></div>
           <div class="order-card-info">
             <div class="order-spec">
               <span>${order.storage}</span>
@@ -851,6 +1146,7 @@
     updateIssueSelection();
     setSelected($$(".condition-selector button"), (button) => button.textContent.trim() === getSelectedGrade(order));
     updateDynamicPricing(order);
+    renderPhotoThumbs(order);
     syncPhotoSelection();
   }
 
@@ -895,10 +1191,16 @@
     return effectivePrice;
   }
 
-  function renderPhotoThumbs() {
-    elements.photoThumbs.innerHTML = photoItems.slice(0, PHOTO_THUMB_LIMIT).map((item, index) => {
+  function getActivePhotoItems(order = getCurrentOrder()) {
+    const requestedCount = Math.min(photoItems.length, Math.max(1, Number(order.photoCount) || photoItems.length));
+    return photoItems.slice(0, requestedCount);
+  }
+
+  function renderPhotoThumbs(order) {
+    const activePhotos = getActivePhotoItems(order);
+    elements.photoThumbs.innerHTML = activePhotos.slice(0, PHOTO_THUMB_LIMIT).map((item, index) => {
       const remaining = index === PHOTO_THUMB_LIMIT - 1
-        ? Math.max(0, photoItems.length - PHOTO_THUMB_LIMIT)
+        ? Math.max(0, activePhotos.length - PHOTO_THUMB_LIMIT)
         : 0;
       const overflow = remaining
         ? `<span class="photo-overflow-mask" aria-hidden="true"><b>+${remaining}</b><small>查看全部</small></span>`
@@ -913,19 +1215,20 @@
 
   function syncPhotoSelection() {
     const thumbnails = $$(".photo-thumbs button");
+    const activePhotos = getActivePhotoItems();
 
-    elements.photoCount.textContent = `${photoItems.length} 张`;
+    elements.photoCount.textContent = `${activePhotos.length} 张`;
 
     thumbnails.forEach((button, index) => {
       const isActive = index === state.galleryIndex;
       const remaining = index === PHOTO_THUMB_LIMIT - 1
-        ? Math.max(0, photoItems.length - PHOTO_THUMB_LIMIT)
+        ? Math.max(0, activePhotos.length - PHOTO_THUMB_LIMIT)
         : 0;
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
       button.setAttribute(
         "aria-label",
-        `查看${photoItems[index].caption}图片详情${remaining ? `，另有 ${remaining} 张照片` : ""}`
+        `查看${activePhotos[index].caption}图片详情${remaining ? `，另有 ${remaining} 张照片` : ""}`
       );
     });
 
@@ -933,18 +1236,20 @@
   }
 
   function selectPhoto(index) {
-    state.galleryIndex = (index + photoItems.length) % photoItems.length;
+    const activePhotos = getActivePhotoItems();
+    state.galleryIndex = (index + activePhotos.length) % activePhotos.length;
     syncPhotoSelection();
   }
 
   function syncPhotoViewer() {
-    const item = photoItems[state.galleryIndex];
+    const activePhotos = getActivePhotoItems();
+    const item = activePhotos[state.galleryIndex];
     elements.viewerImage.src = item.src;
     elements.viewerImage.alt = item.alt;
-    elements.viewerCount.textContent = `${state.galleryIndex + 1} / ${photoItems.length}`;
+    elements.viewerCount.textContent = `${state.galleryIndex + 1} / ${activePhotos.length}`;
     elements.viewerCaption.textContent = item.caption;
     elements.viewerPositionTitle.textContent = item.caption;
-    elements.viewerPositionText.textContent = `第 ${state.galleryIndex + 1} 张 / 共 ${photoItems.length} 张`;
+    elements.viewerPositionText.textContent = `第 ${state.galleryIndex + 1} 张 / 共 ${activePhotos.length} 张`;
   }
 
   function setViewerZoom(nextScale) {
@@ -1341,11 +1646,11 @@
       if (!elements.advancedFilters.contains(event.target)) closeFilterPopover();
     });
 
-    $$(".photo-thumbs button").forEach((button) => {
-      button.addEventListener("click", () => {
-        selectPhoto(Number(button.dataset.photoIndex));
-        openPhotoViewerDetail();
-      });
+    elements.photoThumbs.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-photo-index]");
+      if (!button) return;
+      selectPhoto(Number(button.dataset.photoIndex));
+      openPhotoViewerDetail();
     });
 
     elements.closePhotoViewer.addEventListener("click", closePhotoViewerDetail);
@@ -1527,9 +1832,7 @@
     });
   }
 
-  renderPhotoThumbs();
   bindEvents();
-  syncPhotoSelection();
   updateDetail();
   renderOrders();
   renderRegularOrders();
