@@ -2216,8 +2216,7 @@ svg {
   background: #f4f6f8;
 }
 
-.photo-card,
-.order-info-card,
+.order-detail-card,
 .analysis-card,
 .reference-card {
   overflow: hidden;
@@ -2227,9 +2226,17 @@ svg {
   box-shadow: 0 4px 16px rgba(34, 50, 63, 0.035);
 }
 
-.photo-card {
-  margin-top: 8px;
+.order-detail-card {
+  margin-top: 0;
+}
+
+.order-info-section {
   padding: 12px;
+}
+
+.photo-section {
+  padding: 11px 12px 12px;
+  border-top: 1px solid #edf0f2;
 }
 
 .section-heading {
@@ -2266,20 +2273,25 @@ svg {
 
 .photo-thumbs {
   display: grid;
-  gap: 6px;
-  margin-top: 10px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 9px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .photo-thumbs button {
   position: relative;
   min-width: 0;
-  aspect-ratio: 1.28;
+  aspect-ratio: 1;
   overflow: hidden;
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: 7px;
   background: #edf1ef;
+}
+
+.photo-thumbs button:focus-visible {
+  outline: 2px solid rgba(22, 117, 232, 0.45);
+  outline-offset: 1px;
 }
 
 .photo-thumbs button.is-active {
@@ -2293,16 +2305,17 @@ svg {
   object-fit: cover;
 }
 
-.photo-thumbs button > span {
+.photo-thumbs .photo-thumb-title {
   position: absolute;
+  z-index: 1;
   right: 0;
   bottom: 0;
   left: 0;
   overflow: hidden;
-  padding: 10px 4px 4px;
+  padding: 9px 3px 3px;
   background: linear-gradient(180deg, transparent, rgba(13, 22, 27, 0.76));
   color: white;
-  font-size: 7px;
+  font-size: 6px;
   font-weight: 650;
   line-height: 1.2;
   text-align: left;
@@ -2310,9 +2323,27 @@ svg {
   white-space: nowrap;
 }
 
-.order-info-card {
-  margin-top: 0;
-  padding: 12px;
+.photo-thumbs .photo-overflow-mask {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  background: rgba(19, 30, 37, 0.68);
+  color: white;
+  backdrop-filter: blur(1px);
+}
+
+.photo-overflow-mask b {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.photo-overflow-mask small {
+  font-size: 6px;
+  font-weight: 650;
 }
 
 .product-summary {

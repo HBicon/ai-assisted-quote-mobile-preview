@@ -315,36 +315,29 @@
                 </header>
 
                 <div class="detail-scroll" id="detailScroll">
-                  <section class="order-info-card" aria-labelledby="order-info-heading">
-                    <div class="section-heading">
-                      <div><h2 id="order-info-heading">订单信息</h2></div>
-                    </div>
-                    <div class="product-summary">
-                      <img src="assets/phone-front.svg" alt="">
-                      <div>
-                        <p class="product-name-row"><strong id="detailModel">iPhone 17e</strong><span>AI 已匹配 SKU</span></p>
-                        <p class="imei-line">IMEI <b id="detailImei">490000000000001</b><button type="button" data-copy-imei aria-label="复制 IMEI"><svg><use href="#i-copy"></use></svg></button></p>
-                        <div class="tag-row" id="detailTags">
-                          <span>256GB</span><span>国行</span>
+                  <section class="order-detail-card" aria-label="订单详情">
+                    <div class="order-info-section" id="orderInfoSection" aria-labelledby="order-info-heading">
+                      <div class="section-heading">
+                        <div><h2 id="order-info-heading">订单信息</h2></div>
+                      </div>
+                      <div class="product-summary">
+                        <img src="assets/phone-front.svg" alt="">
+                        <div>
+                          <p class="product-name-row"><strong id="detailModel">iPhone 17e</strong><span>AI 已匹配 SKU</span></p>
+                          <p class="imei-line">IMEI <b id="detailImei">490000000000001</b><button type="button" data-copy-imei aria-label="复制 IMEI"><svg><use href="#i-copy"></use></svg></button></p>
+                          <div class="tag-row" id="detailTags">
+                            <span>256GB</span><span>国行</span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </section>
 
-                  <section class="photo-card" aria-labelledby="photo-heading">
-                    <div class="section-heading">
-                      <div><h2 id="photo-heading">订单照片</h2></div>
-                      <span id="photoCount">1 / 8</span>
-                    </div>
-                    <div class="photo-thumbs" id="photoThumbs" role="group" aria-label="订单照片缩略图">
-                      <button class="is-active" type="button" data-photo-index="0" aria-label="查看正面屏幕照片"><img src="assets/order-photos/01-front.svg" alt=""><span>正面屏幕</span></button>
-                      <button type="button" data-photo-index="1" aria-label="查看左侧边框照片"><img src="assets/order-photos/02-left-frame.svg" alt=""><span>左侧边框</span></button>
-                      <button type="button" data-photo-index="2" aria-label="查看右侧按键照片"><img src="assets/order-photos/03-right-frame.svg" alt=""><span>右侧按键</span></button>
-                      <button type="button" data-photo-index="3" aria-label="查看背面相机照片"><img src="assets/order-photos/04-back-camera.svg" alt=""><span>背面相机</span></button>
-                      <button type="button" data-photo-index="4" aria-label="查看屏幕细节照片"><img src="assets/order-photos/05-screen-detail.svg" alt=""><span>屏幕细节</span></button>
-                      <button type="button" data-photo-index="5" aria-label="查看底部接口照片"><img src="assets/order-photos/06-ports.svg" alt=""><span>底部接口</span></button>
-                      <button type="button" data-photo-index="6" aria-label="查看顶部边框照片"><img src="assets/order-photos/07-top-frame.svg" alt=""><span>顶部边框</span></button>
-                      <button type="button" data-photo-index="7" aria-label="查看包装配件照片"><img src="assets/order-photos/08-accessories.svg" alt=""><span>包装配件</span></button>
+                    <div class="photo-section" id="photoSection" aria-labelledby="photo-heading">
+                      <div class="section-heading">
+                        <div><h2 id="photo-heading">订单照片</h2></div>
+                        <span id="photoCount">20 张</span>
+                      </div>
+                      <div class="photo-thumbs" id="photoThumbs" role="group" aria-label="订单照片缩略图"></div>
                     </div>
                   </section>
 
@@ -422,7 +415,7 @@
                   <button class="photo-viewer-close" id="closePhotoViewer" type="button" aria-label="关闭图片详情">
                     <svg><use href="#i-close"></use></svg>
                   </button>
-                  <div><small id="photoViewerCount">1 / 8</small><h2 id="photoViewerTitle">订单照片</h2></div>
+                  <div><small id="photoViewerCount">1 / 20</small><h2 id="photoViewerTitle">订单照片</h2></div>
                   <span class="photo-viewer-caption" id="photoViewerCaption">正面屏幕</span>
                 </header>
 
@@ -442,7 +435,7 @@
                 <footer class="photo-viewer-footer">
                   <div class="viewer-position">
                     <strong id="viewerPositionTitle">正面屏幕</strong>
-                    <span id="viewerPositionText">第 1 张 / 共 8 张</span>
+                    <span id="viewerPositionText">第 1 张 / 共 20 张</span>
                   </div>
                   <div class="viewer-zoom-controls" role="group" aria-label="图片缩放">
                     <button id="viewerZoomOut" type="button" aria-label="缩小图片">−</button>

@@ -250,47 +250,33 @@
   };
 
   const photoItems = [
-    {
-      src: "assets/order-photos/01-front.svg",
-      caption: "正面屏幕",
-      alt: "脱敏订单手机正面屏幕照片"
-    },
-    {
-      src: "assets/order-photos/02-left-frame.svg",
-      caption: "左侧边框",
-      alt: "脱敏订单手机左侧边框细节照片"
-    },
-    {
-      src: "assets/order-photos/03-right-frame.svg",
-      caption: "右侧按键",
-      alt: "脱敏订单手机右侧按键细节照片"
-    },
-    {
-      src: "assets/order-photos/04-back-camera.svg",
-      caption: "背面相机",
-      alt: "脱敏订单手机背面相机照片"
-    },
-    {
-      src: "assets/order-photos/05-screen-detail.svg",
-      caption: "屏幕细节",
-      alt: "脱敏订单手机屏幕细节照片"
-    },
-    {
-      src: "assets/order-photos/06-ports.svg",
-      caption: "底部接口",
-      alt: "脱敏订单手机底部接口细节照片"
-    },
-    {
-      src: "assets/order-photos/07-top-frame.svg",
-      caption: "顶部边框",
-      alt: "脱敏订单手机顶部边框细节照片"
-    },
-    {
-      src: "assets/order-photos/08-accessories.svg",
-      caption: "包装配件",
-      alt: "脱敏订单手机包装与配件照片"
-    }
-  ];
+    ["01-front.svg", "正面屏幕", "脱敏订单手机正面屏幕照片"],
+    ["02-left-frame.svg", "左侧边框", "脱敏订单手机左侧边框细节照片"],
+    ["03-right-frame.svg", "右侧按键", "脱敏订单手机右侧按键细节照片"],
+    ["04-back-camera.svg", "背面相机", "脱敏订单手机背面相机照片"],
+    ["05-screen-detail.svg", "屏幕细节", "脱敏订单手机屏幕细节照片"],
+    ["06-ports.svg", "底部接口", "脱敏订单手机底部接口细节照片"],
+    ["07-top-frame.svg", "顶部边框", "脱敏订单手机顶部边框细节照片"],
+    ["08-accessories.svg", "包装配件", "脱敏订单手机包装与配件照片"],
+    ["01-front.svg", "屏幕边缘", "脱敏订单手机屏幕边缘照片"],
+    ["05-screen-detail.svg", "屏幕中央", "脱敏订单手机屏幕中央细节照片"],
+    ["02-left-frame.svg", "边框细节", "脱敏订单手机边框细节照片"],
+    ["03-right-frame.svg", "按键细节", "脱敏订单手机按键细节照片"],
+    ["04-back-camera.svg", "后摄镜片", "脱敏订单手机后摄镜片照片"],
+    ["04-back-camera.svg", "闪光灯", "脱敏订单手机闪光灯区域照片"],
+    ["02-left-frame.svg", "卡槽", "脱敏订单手机卡槽细节照片"],
+    ["06-ports.svg", "底部螺丝", "脱敏订单手机底部螺丝照片"],
+    ["07-top-frame.svg", "顶部听筒", "脱敏订单手机顶部听筒照片"],
+    ["07-top-frame.svg", "序列号", "脱敏订单手机序列号区域照片"],
+    ["01-front.svg", "电池状态", "脱敏订单手机电池状态照片"],
+    ["08-accessories.svg", "配件清单", "脱敏订单手机配件清单照片"]
+  ].map(([file, caption, alt]) => ({
+    src: `assets/order-photos/${file}`,
+    caption,
+    alt
+  }));
+
+  const PHOTO_THUMB_LIMIT = 15;
 
   const viewerState = {
     scale: 1,
@@ -318,14 +304,15 @@
     detail: {
       index: "02",
       title: "报价详情",
-      summary: "按订单信息、订单照片和 AI 成色识别组织核验路径，点击缩略图可直接查看对应照片并局部放大。",
+      summary: "订单信息与照片合并展示，照片区以 5 列、最多 3 行承载完整订单影像，点击缩略图可直接查看对应照片并局部放大。",
       points: [
-        "订单照片提供 8 张缩略图，每行 4 张平铺并标注图片名称，超出自动换行。",
+        "订单信息与订单照片合并为一张详情卡片，减少页面分区和留白。",
+        "订单照片最多展示 3 行、每行 5 张；超过 15 张时，第 15 张覆盖显示剩余图片数量。",
         "点击任意缩略图直达对应图片详情，支持左右切换、按钮缩放与双指缩放。",
         "成色、命中减扣和补充问题项实时联动预出价，命中项可人工取消。",
         "详情页聚焦订单核验，底部报价入口始终可触达。"
       ],
-      interaction: "点击照片缩略图可直接查看大图；切换成色或问题项时预出价实时更新；底部可跳过本单或立即报价。"
+      interaction: "点击照片缩略图或剩余数量入口可查看全部照片；切换成色或问题项时预出价实时更新；底部可跳过本单或立即报价。"
     },
     quote: {
       index: "03",
@@ -908,17 +895,38 @@
     return effectivePrice;
   }
 
+  function renderPhotoThumbs() {
+    elements.photoThumbs.innerHTML = photoItems.slice(0, PHOTO_THUMB_LIMIT).map((item, index) => {
+      const remaining = index === PHOTO_THUMB_LIMIT - 1
+        ? Math.max(0, photoItems.length - PHOTO_THUMB_LIMIT)
+        : 0;
+      const overflow = remaining
+        ? `<span class="photo-overflow-mask" aria-hidden="true"><b>+${remaining}</b><small>查看全部</small></span>`
+        : "";
+      return `<button${index === 0 ? ' class="is-active"' : ""} type="button" data-photo-index="${index}" aria-haspopup="dialog" aria-pressed="${index === 0}">
+        <img src="${item.src}" alt="">
+        <span class="photo-thumb-title">${item.caption}</span>
+        ${overflow}
+      </button>`;
+    }).join("");
+  }
+
   function syncPhotoSelection() {
-    const item = photoItems[state.galleryIndex];
     const thumbnails = $$(".photo-thumbs button");
 
-    elements.photoCount.textContent = `${state.galleryIndex + 1} / ${photoItems.length}`;
+    elements.photoCount.textContent = `${photoItems.length} 张`;
 
     thumbnails.forEach((button, index) => {
       const isActive = index === state.galleryIndex;
+      const remaining = index === PHOTO_THUMB_LIMIT - 1
+        ? Math.max(0, photoItems.length - PHOTO_THUMB_LIMIT)
+        : 0;
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
-      button.setAttribute("aria-label", `查看${photoItems[index].caption}图片详情`);
+      button.setAttribute(
+        "aria-label",
+        `查看${photoItems[index].caption}图片详情${remaining ? `，另有 ${remaining} 张照片` : ""}`
+      );
     });
 
     if (!elements.photoViewer.hidden) syncPhotoViewer();
@@ -1519,7 +1527,9 @@
     });
   }
 
+  renderPhotoThumbs();
   bindEvents();
+  syncPhotoSelection();
   updateDetail();
   renderOrders();
   renderRegularOrders();
