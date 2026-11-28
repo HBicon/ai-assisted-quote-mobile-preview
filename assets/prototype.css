@@ -2228,6 +2228,7 @@ svg {
 }
 
 .photo-card {
+  margin-top: 10px;
   padding: 13px;
 }
 
@@ -2359,7 +2360,7 @@ svg {
 }
 
 .order-info-card {
-  margin-top: 10px;
+  margin-top: 0;
   padding: 13px;
 }
 

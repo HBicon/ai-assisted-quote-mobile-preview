@@ -315,9 +315,25 @@
                 </header>
 
                 <div class="detail-scroll" id="detailScroll">
+                  <section class="order-info-card" aria-labelledby="order-info-heading">
+                    <div class="section-heading">
+                      <div><h2 id="order-info-heading">订单信息</h2></div>
+                    </div>
+                    <div class="product-summary">
+                      <img src="assets/phone-front.svg" alt="">
+                      <div>
+                        <p class="product-name-row"><strong id="detailModel">iPhone 17e</strong><span>AI 已匹配 SKU</span></p>
+                        <p class="imei-line">IMEI <b id="detailImei">490000000000001</b><button type="button" data-copy-imei aria-label="复制 IMEI"><svg><use href="#i-copy"></use></svg></button></p>
+                        <div class="tag-row" id="detailTags">
+                          <span>256GB</span><span>国行</span>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
                   <section class="photo-card" aria-labelledby="photo-heading">
                     <div class="section-heading">
-                      <div><small>订单照片</small><h2 id="photo-heading">先看清外观与边框</h2></div>
+                      <div><h2 id="photo-heading">订单照片</h2></div>
                       <span>1 / 4</span>
                     </div>
                     <div class="photo-stage">
@@ -335,22 +351,6 @@
                       <button type="button" data-photo-index="1" aria-label="查看边框照片"><img src="assets/phone-front.svg" alt=""></button>
                       <button type="button" data-photo-index="2" aria-label="查看背面照片"><img src="assets/phone-angle.svg" alt=""></button>
                       <button type="button" data-photo-index="3" aria-label="查看套装照片"><img src="assets/phone-stack.svg" alt=""></button>
-                    </div>
-                  </section>
-
-                  <section class="order-info-card" aria-labelledby="order-info-heading">
-                    <div class="section-heading">
-                      <div><h2 id="order-info-heading">订单信息</h2></div>
-                    </div>
-                    <div class="product-summary">
-                      <img src="assets/phone-front.svg" alt="">
-                      <div>
-                        <p class="product-name-row"><strong id="detailModel">iPhone 17e</strong><span>AI 已匹配 SKU</span></p>
-                        <p class="imei-line">IMEI <b id="detailImei">490000000000001</b><button type="button" data-copy-imei aria-label="复制 IMEI"><svg><use href="#i-copy"></use></svg></button></p>
-                        <div class="tag-row" id="detailTags">
-                          <span>256GB</span><span>国行</span>
-                        </div>
-                      </div>
                     </div>
                   </section>
 
