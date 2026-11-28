@@ -2544,7 +2544,7 @@ svg {
 .deduction-tags {
   display: grid;
   gap: 6px;
-  padding-top: 4px;
+  padding-top: 14px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -2627,11 +2627,11 @@ svg {
 .deduction-tags .source-badge {
   position: absolute;
   z-index: 1;
-  top: -6px;
-  right: 5px;
+  top: -14px;
+  right: -1px;
   min-height: 13px;
-  padding: 1px 4px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+  padding: 1px 5px;
+  box-shadow: 0 2px 5px rgba(31, 48, 60, 0.1);
 }
 
 .deduction-tags > button {
@@ -2656,6 +2656,7 @@ svg {
 .issue-grid {
   display: grid;
   gap: 6px;
+  padding-top: 14px;
   grid-template-columns: repeat(4, 1fr);
 }
 
@@ -2682,11 +2683,11 @@ svg {
 .issue-grid button .source-badge {
   position: absolute;
   z-index: 1;
-  top: -6px;
-  right: 4px;
+  top: -14px;
+  right: -1px;
   min-height: 13px;
-  padding: 1px 4px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+  padding: 1px 5px;
+  box-shadow: 0 2px 5px rgba(31, 48, 60, 0.1);
 }
 
 .issue-grid button:has(.source-badge) {
